@@ -19,7 +19,7 @@
 
     {{-- Alpine --}}
     {{-- <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script> --}}
-
+    <link rel="stylesheet" href="{{ asset('css/layout/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partials/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partials/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partials/product.css') }}">
@@ -31,78 +31,7 @@
     </script>
 
     @stack('styles')
-    <style>
-    [x-cloak] {
-        display: none !important;
-    }
-    :root {
-        /* رنگ‌های اصلی فروشگاه */
-        --primary: #087f5b;
-        --primary-hover: #066649;
-        --primary-light: #e8f5ef;
-
-        /* رنگ‌های وضعیت */
-        --success: #16845b;
-        --danger: #dc4545;
-        --warning: #b7791f;
-
-        /* رنگ‌های متن */
-        --dark: #182923;
-        --gray-900: #263831;
-        --gray-700: #53645c;
-        --gray-600: #728078;
-        --gray-500: #8e9a93;
-
-        /* رنگ‌های پس‌زمینه و حاشیه */
-        --gray-400: #c4cdc7;
-        --gray-300: #dce3de;
-        --gray-200: #e9eeea;
-        --gray-100: #f5f7f5;
-        --white: #ffffff;
-        --bg: #fafbf9;
-
-        /* گوشه‌ها */
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-        --radius-xl: 24px;
-        --radius-full: 999px;
-
-        /* سایه‌ها */
-        --shadow-sm: 0 2px 8px rgba(24, 41, 35, 0.05);
-        --shadow-md: 0 8px 24px rgba(24, 41, 35, 0.08);
-        --shadow-lg: 0 16px 40px rgba(24, 41, 35, 0.12);
-
-        /* اندازه محتوای صفحه */
-        --container-width: 1280px;
-
-        /* فاصله‌ها */
-        --space-1: 4px;
-        --space-2: 8px;
-        --space-3: 12px;
-        --space-4: 16px;
-        --space-5: 24px;
-        --space-6: 32px;
-        --space-7: 48px;
-    }
-
-    body {
-        background-color: var(--bg);
-        color: var(--gray-900);
-        margin: 0;
-    }
-
-    .container {
-        width: min(100% - 32px, var(--container-width));
-        margin-inline: auto;
-    }
-
-    /* /////////////////////////////////////////////////////// */
-
-
-
-    </style>
-
+    
 </head>
 <body>
 
@@ -111,6 +40,14 @@
     <main>
         @yield('content')
     </main>
+
+    {{-- {{ $settings->site_name ?? 'فروشگاه من' }}
+    {{ $settings->site_phone ?? '070000000000'}} --}}
+    {{-- @if(!empty($settings->whatsapp_number)) --}}
+    <a href="https://wa.me/0728206552" target="_blank" class="whatsapp-float" aria-label="تماس با واتسپ">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    {{-- @endif --}}
 
     @include('partials.footer')
     @include('partials.toast')

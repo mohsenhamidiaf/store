@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,8 +23,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (app()->environment('production') || env('APP_ENV') === 'production') {
-        URL::forceScheme('https');
+        if(Schema::hasTable('settings')) {
+            $settings = Cache::rememberForever('site_settings', function () {
+                return Setting::pluck('value', 'key')->toArray();
+            });
+            View::share('settings', (object) $settings);
         }
     }
 }

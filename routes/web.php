@@ -7,6 +7,82 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AdminCategoryController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AdminCouponController;
+use App\Http\Controllers\Auth\PhoneAuthController;
+use App\Http\Controllers\Admin\AdminSettingController;
+use App\Http\Controllers\Admin\AdminSliderController;
+
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (){
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::prefix('products')->name('products.')->group(function(){
+        Route::get('/', [AdminProductController::class, 'index'])->name('index');
+        Route::get('/create', [AdminProductController::class, 'create'])->name('create');
+        Route::post('/', [AdminProductController::class, 'store'])->name('store');
+        Route::get('/{product}/edit', [AdminProductController::class, 'edit'])->name('edit');
+        Route::put('/{product}', [AdminProductController::class, 'update'])->name('update');
+        Route::delete('/{product}', [AdminProductController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('orders')->name('orders.')->group(function(){
+        Route::get('/', [OrderController::class, 'index'])->name('index');
+        Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+        Route::post('/{order}/status', [OrderController::class, 'updateStatus'])->name('status');
+    });
+
+    Route::prefix('categories')->name('categories.')->group(function(){
+        Route::get('/', [AdminCategoryController::class, 'index'])->name('index');
+        Route::get('/create', [AdminCategoryController::class, 'create'])->name('create');
+        Route::post('/', [AdminCategoryController::class, 'store'])->name('store');
+        Route::get('/{category}/edit', [AdminCategoryController::class, 'edit'])->name('edit');
+        Route::put('/{category}', [AdminCategoryController::class, 'update'])->name('update');
+        Route::delete('/{category}', [AdminCategoryController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('users')->name('users.')->group(function(){
+        Route::get('/', [AdminUserController::class, 'index'])->name('index');
+        Route::get('/{user}/edit', [AdminUserController::class, 'edit'])->name('edit');
+        Route::put('/{user}', [AdminUserController::class, 'update'])->name('update');
+        Route::delete('/{user}', [AdminUserController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('coupons')->name('coupons.')->group(function(){
+        Route::get('/', [AdminCouponController::class, 'index'])->name('index');
+        Route::get('/create', [AdminCouponController::class, 'create'])->name('create');
+        Route::post('/', [AdminCouponController::class, 'store'])->name('store');
+        Route::get('/{coupon}/edit', [AdminCouponController::class, 'edit'])->name('edit');
+        Route::put('/{coupon}', [AdminCouponController::class, 'update'])->name('update');
+        Route::delete('/{coupon}', [AdminCouponController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('settings')->name('settings.')->group(function() {
+        Route::get('/', [AdminSettingController::class, 'index'])->name('index');
+        Route::post('/', [AdminSettingController::class, 'update'])->name('update');
+    });
+
+    Route::prefix('sliders')->name('sliders.')->group(function () {
+        Route::get('/', [AdminSliderController::class, 'index'])->name('index');
+        Route::get('/create', [AdminSliderController::class, 'create'])->name('create');
+        Route::post('/', [AdminSliderController::class, 'store'])->name('store');
+        Route::get('/{slider}/edit', [AdminSliderController::class, 'edit'])->name('edit');
+        Route::put('/{slider}', [AdminSliderController::class, 'update'])->name('update');
+        Route::delete('/{slider}', [AdminSliderController::class, 'destroy'])->name('destroy');
+    });
+
+});
+
+
+
+Route::middleware('guest')->group(function(){
+    Route::post('/auth/otp/send', [PhoneAuthController::class, 'sendOtp'])->name('otp.send');
+    Route::post('/auth/otp/verify', [PhoneAuthController::class, 'verifyOtp'])->name('otp.verify');
+});
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');

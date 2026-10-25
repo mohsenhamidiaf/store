@@ -32,8 +32,8 @@
     <div
         class="product-detail"
         x-data="{
-            activeImg: @js($product->main_image ? asset('storage/' . $product->main_image) : ''),
-            activeThumb: @js($product->main_image ? asset('storage/' . $product->main_image) : ''),
+            activeImg: @js($product->main_image ? asset('images/' . $product->main_image) : ''),
+            activeThumb: @js($product->main_image ? asset('images/' . $product->main_image) : ''),
             qty: 1,
             max: {{ max(1, (int) $product->stock) }},
 
@@ -76,12 +76,12 @@
                         <button
                             type="button"
                             class="gallery-thumb"
-                            :class="{ 'active': activeThumb === @js(asset('storage/' . $product->main_image)) }"
-                            @click="selectImage(@js(asset('storage/' . $product->main_image)))"
+                            :class="{ 'active': activeThumb === @js(asset('images/' . $product->main_image)) }"
+                            @click="selectImage(@js(asset('images/' . $product->main_image)))"
                             aria-label="نمایش تصویر اصلی"
                         >
                             <img
-                                src="{{ asset('storage/' . $product->main_image) }}"
+                                src="{{ asset('images/' . $product->main_image) }}"
                                 alt="تصویر اصلی {{ $product->name }}"
                                 loading="lazy"
                             >
@@ -92,12 +92,12 @@
                         <button
                             type="button"
                             class="gallery-thumb"
-                            :class="{ 'active': activeThumb === @js(asset('storage/' . $img->path)) }"
-                            @click="selectImage(@js(asset('storage/' . $img->path)))"
+                            :class="{ 'active': activeThumb === @js(asset('images/' . $img->path)) }"
+                            @click="selectImage(@js(asset('images/' . $img->path)))"
                             aria-label="نمایش تصویر دیگر محصول"
                         >
                             <img
-                                src="{{ asset('storage/' . $img->path) }}"
+                                src="{{ asset('images/' . $img->path) }}"
                                 alt="{{ $img->alt ?? $product->name }}"
                                 loading="lazy"
                             >

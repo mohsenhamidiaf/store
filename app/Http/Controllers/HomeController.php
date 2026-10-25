@@ -4,11 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Slider;
 
 class HomeController extends Controller
 {
     public function index()
     {
+        
+        $sliders = Slider::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+        
         $featuredProducts = Product::featured()
             ->inStock()
             ->with('category')
@@ -29,6 +35,7 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('home', compact('featuredProducts', 'newProducts', 'categories'));
+
+        return view('home', compact('sliders', 'featuredProducts', 'newProducts', 'categories'));
     }
 }

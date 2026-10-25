@@ -39,7 +39,7 @@ class CartController extends Controller
             'name'     => $item['product']->name,
             'slug'     => $item['product']->slug,
             'image'    => $item['product']->main_image
-                            ? asset('storage/' . $item['product']->main_image)
+                            ? asset('images/' . $item['product']->main_image)
                             : null,
             'category' => $item['product']->category?->name,
             'price'    => (int) $item['price'],

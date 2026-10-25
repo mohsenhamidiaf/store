@@ -62,7 +62,7 @@
                                 @foreach($order->items->take(4) as $item)
                                     <div class="order-item-thumb">
                                         @if($item->product && $item->product->main_image)
-                                            <img src="{{ asset('storage/' . $item->product->main_image) }}" alt="">
+                                            <img src="{{ asset('images/' . $item->product->main_image) }}" alt="">
                                         @else
                                             <i class="fa-solid fa-image"></i>
                                         @endif

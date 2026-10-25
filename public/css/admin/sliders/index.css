@@ -1,0 +1,303 @@
+/* ========================================
+   Admin Sliders — Index Page
+   File: public/css/admin-sliders.css
+======================================== */
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.admin-page-title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.admin-page-subtitle {
+    margin: 5px 0 0;
+    color: var(--gray-500);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.admin-page-header > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.admin-page-header > .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgb(0 0 0 / 9%);
+}
+
+/* Success message */
+.alert.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Main table container */
+.admin-widget {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    background: var(--white, #fff);
+    box-shadow: 0 3px 14px rgb(0 0 0 / 3%);
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table thead th {
+    padding: 15px 16px;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.admin-table tbody td {
+    padding: 14px 16px;
+    color: var(--gray-700);
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table tbody tr {
+    transition: background-color .18s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: rgb(5 150 105 / 4%);
+}
+
+/* Slider thumbnail */
+.admin-table tbody td img {
+    display: block;
+    width: 100px;
+    height: 56px;
+    object-fit: cover;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    background: var(--gray-100);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.admin-table tbody td img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+/* Slider title and subtitle */
+.admin-table tbody td div[style*="font-weight: 700"] {
+    color: var(--gray-800);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.admin-table tbody td div[style*="font-size: 11px"] {
+    margin-top: 3px;
+    line-height: 1.8;
+}
+
+/* Status labels */
+.admin-table tbody td span {
+    display: inline-block;
+    min-width: 62px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Action buttons */
+.admin-table tbody td > div[style*="justify-content: center"] {
+    align-items: center;
+}
+
+.admin-table .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color .2s ease,
+                color .2s ease,
+                transform .2s ease;
+}
+
+.admin-table .action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.admin-table .action-btn.edit {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.admin-table .action-btn.edit:hover {
+    background: #dbeafe;
+}
+
+.admin-table .action-btn.delete {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.admin-table .action-btn.delete:hover {
+    background: #ffe4e6;
+}
+
+.admin-table td form {
+    margin: 0;
+}
+
+/* Empty state */
+.admin-table tbody td[colspan="5"] {
+    color: var(--gray-500);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Dark mode */
+html.dark .admin-widget,
+.dark .admin-widget {
+    background: var(--gray-900, #111827);
+    border-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-table thead th,
+.dark .admin-table thead th {
+    background: var(--gray-800, #1f2937);
+    color: var(--gray-300, #d1d5db);
+    border-bottom-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-table tbody td,
+.dark .admin-table tbody td {
+    color: var(--gray-300, #d1d5db);
+    border-bottom-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-table tbody tr:hover,
+.dark .admin-table tbody tr:hover {
+    background: rgb(16 185 129 / 7%);
+}
+
+html.dark .admin-table tbody td div[style*="font-weight: 700"],
+.dark .admin-table tbody td div[style*="font-weight: 700"] {
+    color: var(--gray-100, #f3f4f6);
+}
+
+html.dark .admin-table tbody td img,
+.dark .admin-table tbody td img {
+    border-color: var(--gray-700, #374151);
+}
+
+html.dark .alert.alert-success,
+.dark .alert.alert-success {
+    background: rgb(22 163 74 / 12%);
+    color: #86efac;
+    border-color: rgb(34 197 94 / 25%);
+}
+
+html.dark .admin-table .action-btn.edit,
+.dark .admin-table .action-btn.edit {
+    background: rgb(37 99 235 / 15%);
+    color: #93c5fd;
+}
+
+html.dark .admin-table .action-btn.delete,
+.dark .admin-table .action-btn.delete {
+    background: rgb(225 29 72 / 13%);
+    color: #fda4af;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    .admin-page-header {
+        align-items: flex-start;
+        margin-bottom: 18px;
+    }
+
+    .admin-page-title {
+        font-size: 19px;
+    }
+
+    .admin-page-subtitle {
+        font-size: 12px;
+    }
+
+    .admin-page-header > .btn {
+        min-height: 39px;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .admin-widget {
+        border-radius: 11px;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-page-header {
+        gap: 12px;
+    }
+
+    .admin-page-header > .btn {
+        width: 100%;
+    }
+
+    .admin-table {
+        min-width: 620px;
+    }
+}

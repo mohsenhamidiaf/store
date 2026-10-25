@@ -192,7 +192,7 @@
                             <div class="summary-item">
                                 <div class="summary-item-img">
                                     @if($item['product']->main_image)
-                                        <img src="{{ asset('storage/' . $item['product']->main_image) }}" alt="">
+                                        <img src="{{ asset('images/' . $item['product']->main_image) }}" alt="">
                                     @else
                                         <i class="fa-solid fa-image"></i>
                                     @endif

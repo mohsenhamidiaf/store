@@ -10,7 +10,67 @@
 <div class="container">
 
     {{-- ============ Hero ============ --}}
-    <section class="hero">
+   
+    {{-- ============ اسلایدر (Hero) ============ --}}
+    @if($sliders->count() > 0)
+    <section class="hero-slider-container" x-data="{ activeSlide: 0, total: {{ $sliders->count() }} }" 
+             x-init="setInterval(() => { activeSlide = (activeSlide + 1) % total }, 5000)">
+        
+        @foreach($sliders as $index => $slider)
+            <div class="hero-slide" 
+                 x-show="activeSlide === {{ $index }}" 
+                 x-transition:enter="fade-enter" 
+                 x-transition:enter-start="fade-enter-start" 
+                 x-transition:enter-end="fade-enter-end" 
+                 x-transition:leave="fade-leave" 
+                 x-transition:leave-start="fade-leave-start" 
+                 x-transition:leave-end="fade-leave-end"
+                 style="background-image: url('{{ asset('images/' . $slider->image) }}');">
+                 
+                <div class="hero-overlay"></div>
+                
+                <div class="container" style="position: relative; z-index: 2;">
+                    <div class="hero-content">
+                        @if($slider->title)
+                            <h1>{{ $slider->title }}</h1>
+                        @endif
+                        @if($slider->subtitle)
+                            <p>{{ $slider->subtitle }}</p>
+                        @endif
+                        @if($slider->button_text && $slider->link)
+                            <div class="hero-btns">
+                                <a href="{{ url($slider->link) }}" class="btn btn-primary btn-lg">
+                                    {{ $slider->button_text }}
+                                    <i class="fa-solid fa-arrow-left fa-xs"></i>
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endforeach
+        
+        {{-- دکمه‌های ناوبری اسلایدر --}}
+        @if($sliders->count() > 1)
+            <div class="slider-dots">
+                @foreach($sliders as $index => $slider)
+                    <button @click="activeSlide = {{ $index }}" :class="{ 'active': activeSlide === {{ $index }} }"></button>
+                @endforeach
+            </div>
+        @endif
+    </section>
+    @else
+        {{-- اگر اسلایدری ثبت نشده بود، همان بنر قدیمی نمایش داده شود --}}
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">✨ پیشنهاد ویژه این هفته</span>
+                <h1>خرید آسان، ارسال سریع</h1>
+                <p>بهترین محصولات با کیفیت اورجینال و قیمت مناسب.</p>
+            </div>
+        </section>
+    @endif
+
+    {{-- <section class="hero">
         <div class="hero-content">
             <span class="hero-tag">✨ پیشنهاد ویژه این هفته</span>
             <h1>خرید آسان، ارسال سریع</h1>
@@ -23,7 +83,7 @@
                 <a href="{{ url('/products?featured=1') }}" class="btn btn-outline btn-lg">تخفیف‌ها</a>
             </div>
         </div>
-    </section>
+    </section> --}}
 
     {{-- ============ محصولات ویژه (اول!) ============ --}}
     @if($featuredProducts->count() > 0)

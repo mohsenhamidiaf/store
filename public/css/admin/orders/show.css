@@ -1,0 +1,466 @@
+
+/* ==========================================
+   Admin Order Details
+   File: public/css/admin-order-details.css
+   ========================================== */
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.admin-page-header > div {
+    min-width: 0;
+}
+
+.admin-page-title {
+    margin: 0;
+    color: var(--dark);
+    font-size: 24px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.admin-page-subtitle {
+    margin: 8px 0 0;
+    color: var(--gray-500);
+    font-size: 12px;
+}
+
+/* Back button */
+
+.admin-page-header .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.admin-page-header .btn-ghost:hover {
+    background: var(--gray-100);
+    transform: translateY(-1px);
+}
+
+/* Success message */
+
+.alert.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Main two-column layout */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.admin-form-grid > div {
+    min-width: 0;
+}
+
+/* Cards */
+
+.admin-form-card {
+    min-width: 0;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    background: var(--white, #ffffff);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.admin-form-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.admin-form-card-title i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(8, 127, 91, 0.10);
+    color: var(--primary, #087f5b);
+    font-size: 15px;
+}
+
+/* Products table */
+
+.admin-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    scrollbar-width: thin;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 12px;
+    text-align: right;
+}
+
+.admin-table thead th {
+    padding: 13px 10px;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(8, 127, 91, 0.035);
+}
+
+.admin-table tbody td:nth-child(2) {
+    min-width: 130px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.admin-table tbody td:nth-child(3),
+.admin-table tbody td:nth-child(5) {
+    white-space: nowrap;
+}
+
+.admin-table tbody td:nth-child(5) {
+    font-weight: 800;
+}
+
+/* Product image and placeholder */
+
+.admin-table img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.admin-table tbody td > div {
+    flex-shrink: 0;
+}
+
+/* Quantity badge */
+
+.admin-table tbody td span {
+    display: inline-block;
+    min-width: 28px;
+    padding: 4px 9px;
+    border: 1px solid var(--gray-200);
+    border-radius: 7px;
+    background: var(--gray-100);
+    color: var(--dark);
+    text-align: center;
+}
+
+/* Order totals */
+
+.admin-form-card > div[style*="margin-top: 20px"] {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    background: var(--gray-100);
+}
+
+.admin-form-card > div[style*="margin-top: 20px"] > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.8;
+}
+
+.admin-form-card > div[style*="margin-top: 20px"] > div:last-child {
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-form-card > div[style*="margin-top: 20px"] > div:last-child span:last-child {
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+/* Status form */
+
+.admin-form-card .form-field {
+    margin-bottom: 16px;
+}
+
+.admin-form-card .form-field select,
+.admin-form-card select[name="status"] {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    outline: none;
+    background: var(--white, #ffffff);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.admin-form-card select[name="status"]:focus {
+    border-color: var(--primary, #087f5b);
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+}
+
+.admin-form-card form .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.2s ease,
+                transform 0.2s ease;
+}
+
+.admin-form-card form .btn-primary:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+/* Receiver, note and payment information */
+
+.admin-form-card > div[style*="flex-direction: column"] {
+    min-width: 0;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div > div:first-child {
+    margin-bottom: 3px;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div > div:last-child {
+    overflow-wrap: anywhere;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div[style*="justify-content: space-between"] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div[style*="justify-content: space-between"] span:last-child {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.admin-form-card > div[style*="flex-direction: column"] > div[style*="border-top"] {
+    padding-top: 12px;
+}
+
+/* Dark mode */
+
+html.dark .admin-form-card,
+.dark .admin-form-card {
+    background: var(--white, #111827);
+    border-color: var(--gray-200);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .admin-form-card-title,
+.dark .admin-form-card-title {
+    border-color: var(--gray-200);
+}
+
+html.dark .admin-form-card-title i,
+.dark .admin-form-card-title i {
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+}
+
+html.dark .admin-table thead th,
+.dark .admin-table thead th {
+    background: var(--gray-100);
+}
+
+html.dark .admin-table tbody td,
+.dark .admin-table tbody td {
+    border-color: var(--gray-200);
+}
+
+html.dark .admin-table tbody tr:hover,
+.dark .admin-table tbody tr:hover {
+    background: rgba(16, 185, 129, 0.06);
+}
+
+html.dark .admin-form-card select[name="status"],
+.dark .admin-form-card select[name="status"] {
+    background: var(--white, #111827);
+    color: var(--dark);
+    border-color: var(--gray-200);
+    color-scheme: dark;
+}
+
+html.dark .admin-form-card > div[style*="margin-top: 20px"],
+.dark .admin-form-card > div[style*="margin-top: 20px"] {
+    border-color: var(--gray-200);
+    background: var(--gray-100);
+}
+
+html.dark .alert.alert-success,
+.dark .alert.alert-success {
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .admin-form-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .admin-page-header {
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .admin-page-title {
+        font-size: 20px;
+    }
+
+    .admin-page-header .btn {
+        align-self: flex-start;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .admin-form-card {
+        padding: 14px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .admin-form-card-title {
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        font-size: 14px;
+    }
+
+    .admin-form-card-title i {
+        width: 31px;
+        height: 31px;
+    }
+
+    .admin-table {
+        min-width: 540px;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding: 10px 8px;
+    }
+
+    .admin-form-card > div[style*="margin-top: 20px"] {
+        padding: 13px;
+    }
+
+    .admin-form-card > div[style*="margin-top: 20px"] > div:last-child span:last-child {
+        font-size: 17px;
+    }
+
+    .admin-form-card > div[style*="flex-direction: column"] > div[style*="justify-content: space-between"] {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .admin-page-title {
+        font-size: 17px;
+    }
+
+    .admin-form-card {
+        padding: 11px;
+    }
+
+    .admin-form-card > div[style*="margin-top: 20px"] {
+        padding: 10px;
+    }
+}

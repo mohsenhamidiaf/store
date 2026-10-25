@@ -3,7 +3,7 @@
 <article class="product-card">
     <a href="{{ url('/products/' . $product->slug) }}" class="product-image">
         @if($product->main_image)
-            <img src="{{ asset('storage/' . $product->main_image) }}" alt="{{ $product->name }}" loading="lazy">
+            <img src="{{ asset('images/' . $product->main_image) }}" alt="{{ $product->name }}" loading="lazy">
         @else
             <div class="product-image-placeholder">
                 <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">

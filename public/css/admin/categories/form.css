@@ -1,0 +1,313 @@
+
+/* =========================================
+   Admin Category Form
+   Shared: Create & Edit
+   ========================================= */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+    gap: 22px;
+    align-items: start;
+    width: 100%;
+}
+
+.admin-form-grid > div {
+    min-width: 0;
+}
+
+.admin-form-card {
+    background: var(--card-bg, var(--surface, #ffffff));
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    min-width: 0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+}
+
+.admin-form-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    color: var(--text-primary, var(--text-color, #1f2937));
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.admin-form-card-title i {
+    color: var(--primary, #087f5b);
+    font-size: 17px;
+}
+
+/* Fields */
+
+.admin-form-grid .form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-form-grid .form-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary, var(--text-color, #374151));
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.admin-form-grid .required {
+    color: var(--danger, #dc2626);
+}
+
+.admin-form-grid .form-field input:not([type="checkbox"]),
+.admin-form-grid .form-field select,
+.admin-form-grid .form-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 10px;
+    background: var(--input-bg, var(--card-bg, #ffffff));
+    color: var(--text-primary, var(--text-color, #1f2937));
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.admin-form-grid .form-field input:not([type="checkbox"]) {
+    min-height: 44px;
+}
+
+.admin-form-grid .form-field select {
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.admin-form-grid .form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.admin-form-grid .form-field input:focus,
+.admin-form-grid .form-field select:focus,
+.admin-form-grid .form-field textarea:focus {
+    border-color: var(--primary, #087f5b);
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+}
+
+.admin-form-grid .form-field input::placeholder,
+.admin-form-grid .form-field textarea::placeholder {
+    color: var(--gray-500, #9ca3af);
+    opacity: 1;
+}
+
+.admin-form-grid .form-field select option {
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #1f2937);
+}
+
+/* Field help text */
+
+.admin-form-grid .form-field > span:not(.required) {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray-500, #6b7280);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* Validation errors */
+
+.admin-form-grid .form-field span[style*="--danger"] {
+    color: var(--danger, #dc2626) !important;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Active checkbox */
+
+.admin-form-grid input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--primary, #087f5b);
+    cursor: pointer;
+}
+
+.admin-form-grid input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--primary, #087f5b);
+    outline-offset: 3px;
+}
+
+/* Bottom action buttons */
+
+.admin-form-grid + div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.admin-form-grid + div .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-form-grid + div .btn-primary {
+    background: var(--primary, #087f5b);
+    border: 1px solid var(--primary, #087f5b);
+    color: #ffffff;
+}
+
+.admin-form-grid + div .btn-primary:hover {
+    background: var(--primary-hover, #066749);
+    border-color: var(--primary-hover, #066749);
+}
+
+.admin-form-grid + div .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-color, #d1d5db);
+    color: var(--text-primary, var(--text-color, #374151));
+}
+
+.admin-form-grid + div .btn-ghost:hover {
+    background: var(--hover-bg, #f3f4f6);
+}
+
+.admin-form-grid + div .btn:active {
+    transform: translateY(1px);
+}
+
+/* Dark mode */
+
+html.dark .admin-form-card,
+.dark .admin-form-card {
+    background: var(--card-bg, #111827);
+    border-color: var(--border-color, #263244);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .admin-form-card-title,
+.dark .admin-form-card-title {
+    color: var(--text-primary, #f3f4f6);
+    border-bottom-color: var(--border-color, #263244);
+}
+
+html.dark .admin-form-grid .form-field label,
+.dark .admin-form-grid .form-field label {
+    color: var(--text-primary, #e5e7eb);
+}
+
+html.dark .admin-form-grid .form-field input:not([type="checkbox"]),
+html.dark .admin-form-grid .form-field select,
+html.dark .admin-form-grid .form-field textarea,
+.dark .admin-form-grid .form-field input:not([type="checkbox"]),
+.dark .admin-form-grid .form-field select,
+.dark .admin-form-grid .form-field textarea {
+    background: var(--input-bg, #0b1220);
+    color: var(--text-primary, #f3f4f6);
+    border-color: var(--border-color, #374151);
+}
+
+html.dark .admin-form-grid .form-field select option,
+.dark .admin-form-grid .form-field select option {
+    background: #111827;
+    color: #f3f4f6;
+}
+
+html.dark .admin-form-grid + div .btn-ghost,
+.dark .admin-form-grid + div .btn-ghost {
+    color: var(--text-primary, #e5e7eb);
+    border-color: var(--border-color, #374151);
+}
+
+html.dark .admin-form-grid + div .btn-ghost:hover,
+.dark .admin-form-grid + div .btn-ghost:hover {
+    background: var(--hover-bg, #1f2937);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+        gap: 16px;
+    }
+
+    .admin-form-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .admin-form-card {
+        padding: 18px;
+        margin-bottom: 16px;
+        border-radius: 13px;
+    }
+
+    .admin-form-card-title {
+        margin-bottom: 20px;
+        padding-bottom: 13px;
+        font-size: 15px;
+    }
+
+    .admin-form-grid + div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .admin-form-grid + div .btn {
+        width: 100%;
+        padding: 11px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .admin-form-card {
+        padding: 14px;
+    }
+
+    .admin-form-grid + div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

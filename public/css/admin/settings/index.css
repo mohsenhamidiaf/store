@@ -1,0 +1,360 @@
+/* ========================================
+   Admin Site Settings
+   File: public/css/admin-settings.css
+======================================== */
+
+.admin-settings-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Page header */
+.admin-page-header {
+    margin-bottom: 22px;
+}
+
+.admin-page-title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.admin-page-subtitle {
+    margin: 5px 0 0;
+    color: var(--gray-500);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Success alert */
+.alert.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Settings form layout */
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.8fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.admin-form-grid > div {
+    min-width: 0;
+}
+
+/* Cards */
+.admin-form-card {
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: 22px;
+    border: 1px solid var(--gray-200);
+    border-radius: 15px;
+    background: var(--white, #fff);
+    box-shadow: 0 3px 14px rgb(0 0 0 / 3%);
+}
+
+.admin-form-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-800);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.admin-form-card-title > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary, #059669);
+    font-size: 18px;
+}
+
+/* Fields */
+.admin-form-card .form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.admin-form-card .form-field label {
+    color: var(--gray-700);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.admin-form-card .form-field .required {
+    color: var(--danger, #e11d48);
+}
+
+.admin-form-card .form-field input:not([type="checkbox"]),
+.admin-form-card .form-field textarea,
+.admin-form-card .form-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--gray-300, #d1d5db);
+    border-radius: 9px;
+    outline: none;
+    background: var(--white, #fff);
+    color: var(--gray-800);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.admin-form-card .form-field input:focus,
+.admin-form-card .form-field textarea:focus,
+.admin-form-card .form-field select:focus {
+    border-color: var(--primary, #059669);
+    box-shadow: 0 0 0 3px rgb(5 150 105 / 10%);
+}
+
+.admin-form-card .form-field input::placeholder {
+    color: var(--gray-400, #9ca3af);
+    opacity: 1;
+}
+
+.admin-form-card .form-field > span {
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* Phone, email and social URLs */
+.admin-form-card input[name="site_phone"],
+.admin-form-card input[name="site_email"],
+.admin-form-card input[name="whatsapp_number"],
+.admin-form-card input[name="instagram_url"],
+.admin-form-card input[name="telegram_url"] {
+    direction: ltr;
+    text-align: left !important;
+}
+
+.admin-form-card input[name="site_phone"],
+.admin-form-card input[name="whatsapp_number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Logo uploader */
+.image-upload-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    padding: 18px;
+    overflow: hidden;
+    border: 2px dashed var(--gray-300, #d1d5db);
+    border-radius: 12px;
+    background: var(--gray-100, #f3f4f6);
+    text-align: center;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.image-upload-box:hover {
+    border-color: var(--primary, #059669);
+    background: rgb(5 150 105 / 4%);
+}
+
+.image-upload-box input[type="file"] {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+}
+
+#logo-preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    pointer-events: none;
+}
+
+#logo-preview-container > i {
+    margin-bottom: 4px !important;
+    font-size: 34px !important;
+}
+
+#logo-preview-container > div {
+    color: var(--gray-600);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.9;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: transparent;
+}
+
+/* Logo recommendation */
+.admin-form-card > span[style*="display: block"] {
+    line-height: 1.9;
+}
+
+/* Save button */
+form[action*="admin.settings.update"] > div[style*="margin-top: 24px"] {
+    margin-top: 6px !important;
+}
+
+form[action*="admin.settings.update"] > div[style*="margin-top: 24px"] .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 12px 28px !important;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+form[action*="admin.settings.update"] > div[style*="margin-top: 24px"] .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgb(0 0 0 / 10%);
+}
+
+/* Dark theme */
+html.dark .admin-form-card,
+.dark .admin-form-card {
+    background: var(--gray-900, #111827);
+    border-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-form-card-title,
+.dark .admin-form-card-title {
+    color: var(--gray-100, #f3f4f6);
+    border-bottom-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-form-card .form-field label,
+.dark .admin-form-card .form-field label {
+    color: var(--gray-300, #d1d5db);
+}
+
+html.dark .admin-form-card .form-field input:not([type="checkbox"]),
+html.dark .admin-form-card .form-field textarea,
+html.dark .admin-form-card .form-field select,
+.dark .admin-form-card .form-field input:not([type="checkbox"]),
+.dark .admin-form-card .form-field textarea,
+.dark .admin-form-card .form-field select {
+    background: var(--gray-800, #1f2937);
+    color: var(--gray-100, #f3f4f6);
+    border-color: var(--gray-600, #4b5563);
+}
+
+html.dark .image-upload-box,
+.dark .image-upload-box {
+    background: var(--gray-800, #1f2937);
+    border-color: var(--gray-600, #4b5563);
+}
+
+html.dark .image-upload-box:hover,
+.dark .image-upload-box:hover {
+    border-color: var(--primary, #10b981);
+}
+
+html.dark #logo-preview-container > div,
+.dark #logo-preview-container > div {
+    color: var(--gray-300, #d1d5db);
+}
+
+html.dark .alert.alert-success,
+.dark .alert.alert-success {
+    background: rgb(22 163 74 / 12%);
+    color: #86efac;
+    border-color: rgb(34 197 94 / 25%);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .image-upload-box {
+        min-height: 180px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+    .admin-page-title {
+        font-size: 19px;
+    }
+
+    .admin-page-subtitle {
+        font-size: 12px;
+    }
+
+    .admin-form-card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .admin-form-card-title {
+        margin-bottom: 17px;
+        font-size: 14px;
+    }
+
+    .admin-form-grid .admin-form-card > div[style*="grid-template-columns"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 15px !important;
+    }
+
+    .image-upload-box {
+        min-height: 160px;
+    }
+
+    .image-preview {
+        max-height: 200px;
+    }
+
+    form[action*="admin.settings.update"] > div[style*="margin-top: 24px"] .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-form-card *,
+    .image-upload-box,
+    form[action*="admin.settings.update"] .btn {
+        transition: none !important;
+    }
+}
