@@ -1,6 +1,7 @@
+
 FROM php:8.3-apache
 
-# Install required system packages and PHP extensions
+# Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     git \
@@ -30,10 +31,13 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
+# Ensure Laravel uses MySQL during the build
+ENV DB_CONNECTION=mysql
+
 # Copy Laravel application
 COPY . .
 
-# Install PHP dependencies only; no npm or Node.js
+# Install PHP dependencies
 RUN composer install \
     --no-dev \
     --prefer-dist \
@@ -41,7 +45,7 @@ RUN composer install \
     --no-progress \
     --optimize-autoloader
 
-# Point Apache to Laravel public directory
+# Configure Apache document root
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri \
@@ -54,7 +58,7 @@ RUN sed -ri \
     > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel
 
-# Prepare writable directories
+# Create writable directories
 RUN mkdir -p \
     storage/framework/cache \
     storage/framework/sessions \
@@ -64,5 +68,5 @@ RUN mkdir -p \
     && chown -R www-data:www-data \
         storage bootstrap/cache
 
-# Listen on the port assigned by Render
+# Start Apache on Render's assigned port
 CMD ["sh", "-c", "sed -i \"s/Listen 80/Listen ${PORT:-10000}/\" /etc/apache2/ports.conf && sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:${PORT:-10000}>/\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]
