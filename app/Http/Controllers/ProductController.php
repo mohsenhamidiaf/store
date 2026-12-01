@@ -12,79 +12,153 @@ class ProductController extends Controller
     {
         $query = Product::active()->with('category');
 
-        // جستجو
-        if ($q = $request->input('q')) {
-            $query->where(function ($w) use ($q) {
-                $w->where('name', 'like', "%{$q}%")
-                  ->orWhere('short_description', 'like', "%{$q}%");
+        // جستجوی محصولات
+        $search = trim((string) $request->input('q', ''));
+
+        if ($search !== '') {
+            $query->where(function ($w) use ($search) {
+                $w->where('name', 'like', "%{$search}%")
+                    ->orWhere(
+                        'short_description',
+                        'like',
+                        "%{$search}%"
+                    );
             });
         }
 
-        // فیلتر دسته (شامل زیردسته‌ها)
+        // فیلتر دسته‌بندی همراه با زیردسته‌های فعال
         if ($catSlug = $request->input('category')) {
-            $category = Category::where('slug', $catSlug)->first();
+
+            $category = Category::active()
+                ->where('slug', $catSlug)
+                ->first();
+
             if ($category) {
-                $ids = collect([$category->id])->merge($category->children()->pluck('id'));
-                $query->whereIn('category_id', $ids);
+                $categoryIds = collect([$category->id])
+                    ->merge(
+                        $category->children()
+                            ->where('is_active', true)
+                            ->pluck('id')
+                    );
+
+                $query->whereIn('category_id', $categoryIds);
             }
         }
 
-        // فیلتر ویژه
+        // محصولات ویژه
         if ($request->boolean('featured')) {
             $query->where('is_featured', true);
         }
 
-        // فیلتر موجود
+        // محصولات موجود
         if ($request->boolean('in_stock')) {
             $query->where('stock', '>', 0);
         }
 
-        // محدوده قیمت
-        if ($request->filled('min_price')) {
-            $query->where('price', '>=', (int) $request->input('min_price'));
+        // حداقل قیمت نهایی
+        if (
+            $request->filled('min_price') &&
+            is_numeric($request->input('min_price'))
+        ) {
+            $minPrice = max(0, (int) $request->input('min_price'));
+
+            $query->whereRaw(
+                'COALESCE(sale_price, price) >= ?',
+                [$minPrice]
+            );
         }
-        if ($request->filled('max_price')) {
-            $query->where('price', '<=', (int) $request->input('max_price'));
+
+        // حداکثر قیمت نهایی
+        if (
+            $request->filled('max_price') &&
+            is_numeric($request->input('max_price'))
+        ) {
+            $maxPrice = max(0, (int) $request->input('max_price'));
+
+            $query->whereRaw(
+                'COALESCE(sale_price, price) <= ?',
+                [$maxPrice]
+            );
         }
 
-        // مرتب‌سازی
-        match ($request->input('sort', 'newest')) {
-            'price_asc'  => $query->orderBy('price'),
-            'price_desc' => $query->orderByDesc('price'),
-            'popular'    => $query->orderByDesc('views'),
-            default      => $query->latest(),
-        };
+        // مرتب‌سازی محصولات
+        switch ($request->input('sort', 'newest')) {
 
-        $products = $query->paginate(12)->withQueryString();
+            case 'price_asc':
+                $query->orderByRaw(
+                    'COALESCE(sale_price, price) ASC'
+                );
+                break;
 
+            case 'price_desc':
+                $query->orderByRaw(
+                    'COALESCE(sale_price, price) DESC'
+                );
+                break;
+
+            case 'popular':
+                $query->orderByDesc('views');
+                break;
+
+            default:
+                $query->latest();
+                break;
+        }
+
+        $products = $query
+            ->paginate(12)
+            ->withQueryString();
+
+        // دسته‌بندی‌های اصلی فعال و زیردسته‌های فعال
         $categories = Category::root()
             ->active()
-            ->with(['children' => fn($q) => $q->where('is_active', true)])
+            ->with([
+                'children' => function ($q) {
+                    $q->where('is_active', true)
+                        ->orderBy('sort_order');
+                }
+            ])
             ->orderBy('sort_order')
             ->get();
 
-        return view('products.index', compact('products', 'categories'));
+        return view(
+            'products.index',
+            compact('products', 'categories')
+        );
     }
 
+    
     public function show(string $slug)
     {
         $product = Product::where('slug', $slug)
             ->active()
             ->with(['category', 'images', 'approvedReviews.user'])
             ->firstOrFail();
-
+                
         $product->increment('views');
-
+                
+        $userReview = auth()->check()
+            ? $product->reviews()
+                ->where('user_id', auth()->id())
+                ->first()
+            : null;
+                
         $related = Product::active()
             ->where('id', '!=', $product->id)
             ->where(function ($q) use ($product) {
                 $q->where('category_id', $product->category_id)
-                  ->orWhere('is_featured', true);
+                    ->orWhere('is_featured', true);
             })
             ->inRandomOrder()
             ->take(4)
             ->get();
-
-        return view('products.show', compact('product', 'related'));
+                
+        return view('products.show', compact(
+            'product',
+            'related',
+            'userReview'
+        ));
     }
+                
+
 }

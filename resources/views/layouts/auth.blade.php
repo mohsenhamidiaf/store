@@ -86,7 +86,7 @@
         color: var(--gray-900);
         margin: 0;
     }
-
+    
     .container {
         width: min(100% - 32px, var(--container-width));
         margin-inline: auto;
@@ -95,8 +95,9 @@
     /* /////////////////////////////////////////////////////// */
 
 
-
+    
     </style>
+    @include('components.alert-popup')
 
 </head>
 <body>
@@ -106,9 +107,9 @@
         @yield('content')
     </main>
 
-    @include('partials.toast')
 
     @stack('scripts')
     <script src="{{ asset('js/cdn.min.js') }}"></script>
+
 </body>
 </html>

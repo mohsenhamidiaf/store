@@ -30,7 +30,7 @@ class Coupon extends Model
     {
         if (!$this->is_active) return false;
         if ($this->starts_at && now()->lt($this->starts_at)) return false;
-        if ($this->expires_at && now()->gt($this->expires_at)) return false;
+        if ($this->expires_at && now()->gte($this->expires_at)) return false;
         if ($this->max_uses && $this->used_count >= $this->max_uses) return false;
         if ($this->min_order_amount && $amount < $this->min_order_amount) return false;
         return true;

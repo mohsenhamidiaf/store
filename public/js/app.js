@@ -31,7 +31,9 @@ document.addEventListener('alpine:init', () => {
     },
 
     notify(message, type = 'info') {
-      window.dispatchEvent(new CustomEvent('toast', { detail: { message, type } }));
+      if(typeof window.showToast === 'function') {
+        window.showToast('message', type);
+      }
     }
   });
 

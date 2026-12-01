@@ -2,8 +2,8 @@
 
 @section('title', $product->name)
 
-@push('head')
-    <link rel="stylesheet" href="{{ asset('css/product-detail.css') }}">
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/products/show.css') }}">
 @endpush
 
 @section('content')
@@ -32,8 +32,11 @@
     <div
         class="product-detail"
         x-data="{
-            activeImg: @js($product->main_image ? asset('images/' . $product->main_image) : ''),
-            activeThumb: @js($product->main_image ? asset('images/' . $product->main_image) : ''),
+            activeImg: @js($product->main_image ? asset('images/' . $product->main_image) 
+            : ($product->images->first() ? asset('images/' . $product->images->first()->path) : '')),
+            activeThumb: @js($product->main_image 
+                ? asset('images/' . $product->main_image)
+                : ($product->images->first() ? asset('images/' . $product->images->first()->path) : '')),
             qty: 1,
             max: {{ max(1, (int) $product->stock) }},
 
@@ -55,7 +58,7 @@
         <div class="product-gallery">
 
             <div class="gallery-main">
-                @if($product->main_image)
+                @if($product->main_image || $product->images->count())
                     <img
                         :src="activeImg"
                         alt="{{ $product->name }}"
@@ -273,6 +276,115 @@
             </div>
         </section>
     @endif
+
+
+
+    
+{{-- Product Reviews --}}
+<section class="product-reviews">
+
+    <h2>
+        <i class="fa-solid fa-comments"></i>
+        نظرات مشتریان
+    </h2>
+
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if($product->approvedReviews->count() > 0)
+
+        <div class="reviews-list">
+            @foreach($product->approvedReviews as $review)
+                <article class="review-item">
+
+                    <div class="review-header">
+                        <strong>
+                            {{ $review->user->name ?? 'کاربر' }}
+                        </strong>
+
+                        <span class="review-rating">
+                            @for($i = 1; $i <= 5; $i++)
+                                <i class="fa-solid fa-star"
+                                   style="color: {{ $i <= $review->rating ? '#f59e0b' : '#d1d5db' }}">
+                                </i>
+                            @endfor
+                        </span>
+                    </div>
+
+                    @if($review->comment)
+                        <p>{{ $review->comment }}</p>
+                    @endif
+
+                    <small>
+                        {{ $review->created_at->format('Y/m/d') }}
+                    </small>
+
+                </article>
+            @endforeach
+        </div>
+
+    @else
+        <p>هنوز نظری برای این محصول ثبت نشده است.</p>
+    @endif
+
+    <div class="review-form-wrapper">
+
+        <h3>ثبت نظر شما</h3>
+
+
+        @auth
+            <form
+                action="{{ $userReview
+                    ? route('profile.reviews.update', $product->slug)
+                    : route('profile.reviews.store', $product->slug) }}"
+                method="POST"
+            >
+                @csrf
+            
+                @if($userReview)
+                    @method('PUT')
+                @endif
+            
+                <label>امتیاز شما</label>
+                <select name="rating" required>
+                    @for($rating = 5; $rating >= 1; $rating--)
+                        <option value="{{ $rating }}"
+                            @selected(old('rating', $userReview->rating ?? 5) == $rating)>
+                            {{ $rating }} ستاره
+                        </option>
+                    @endfor
+                </select>
+            
+                <label>متن نظر</label>
+                <textarea name="comment" rows="4">{{ old('comment', $userReview->comment ?? '') }}</textarea>
+            
+                <button type="submit">
+                    {{ $userReview ? 'ویرایش نظر' : 'ثبت نظر' }}
+                </button>
+            </form>
+        @else
+            <p>
+                برای ثبت نظر ابتدا
+                <a href="{{ route('login') }}">وارد حساب کاربری</a>
+                شوید.
+            </p>
+        @endauth
+        
+
+    </div>
+
+</section>
+
+
 
     {{-- Related Products --}}
     @if($related->count() > 0)
