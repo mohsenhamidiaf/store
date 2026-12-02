@@ -3,6 +3,8 @@
 @section('title', 'ویرایش محصول')
 @section('page_title', 'محصولات / ویرایش')
 
+
+
 @section('content')
 
 <div class="admin-page-header">
@@ -12,7 +14,7 @@
     </div>
 </div>
 
-<form action="{{ route('admin.products.update', $product_id) }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('admin.products.update', $product) }}" method="POST" enctype="multipart/form-data">
     @method('PUT')
     @include('admin.products._form')
 </form>

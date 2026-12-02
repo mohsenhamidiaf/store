@@ -1,5 +1,17 @@
 @csrf
 
+@if ($errors->any())
+<div style="background:#fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; 
+            margin-bottom: 16px;">
+    <strong>دسته بندی ذخیره نشد</strong> 
+    <ul style="margin: 8px 0 0; padding-right: 20px;">
+        @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+</div>
+@endif
+
 <div class="admin-form-grid">
     
     {{-- ستون اصلی --}}

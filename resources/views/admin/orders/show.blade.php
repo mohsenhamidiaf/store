@@ -146,6 +146,45 @@
                         <span style="color: var(--gray-500);">روش پرداخت:</span>
                         <span style="font-weight: 700;">{{ $order->payment_method === 'online' ? 'آنلاین' : 'در محل' }}</span>
                     </div>
+
+                    
+                    @if($order->payment_gateway)
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500);">درگاه پرداخت:</span>
+                            <span style="font-weight: 700;">
+                                {{ $order->payment_gateway === 'hesabpay' ? 'HesabPay' : $order->payment_gateway }}
+                            </span>
+                        </div>
+                    @endif
+                    
+                    @if($order->payment_session_id)
+                        <div>
+                            <div style="color: var(--gray-500); margin-bottom: 4px;">شناسه نشست پرداخت:</div>
+                            <div style="font-family: monospace; direction: ltr; text-align: left; word-break: break-all;">
+                                {{ $order->payment_session_id }}
+                            </div>
+                        </div>
+                    @endif
+                    
+                    @if($order->payment_expires_at)
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500);">زمان انقضای پرداخت:</span>
+                            <span style="font-weight: 700;">
+                                {{ $order->payment_expires_at->format('Y/m/d H:i') }}
+                            </span>
+                        </div>
+                    @endif
+                    
+                    @if($order->payment_transaction_id)
+                        <div>
+                            <div style="color: var(--gray-500); margin-bottom: 4px;">شناسه تراکنش:</div>
+                            <div style="font-family: monospace; direction: ltr; text-align: left; word-break: break-all;">
+                                {{ $order->payment_transaction_id }}
+                            </div>
+                        </div>
+                    @endif
+                    
+
                     @if($order->paid_at)
                         <div style="display: flex; justify-content: space-between;">
                             <span style="color: var(--gray-500);">تاریخ پرداخت:</span>

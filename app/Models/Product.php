@@ -60,7 +60,9 @@ class Product extends Model
     // درصد تخفیف
     public function getDiscountPercentAttribute(): int
     {
-        if (!$this->has_discount) return 0;
+        if (!$this->has_discount || $this->price <= 0){
+            return 0;    
+        } 
         return (int) round((($this->price - $this->sale_price) / $this->price) * 100);
     }
 
@@ -96,5 +98,13 @@ class Product extends Model
                 $product->slug = Str::slug($product->name) . '-' . uniqid();
             }
         });
+    }
+
+    public function getAverageRatingAttribute(): float {
+        return (float) $this->approvedReviews()->avg('rating') ?? 0;
+    }
+
+    public function getApprovedReviewsCountAttribute(): int {
+        return $this->approvedReviews()->count();
     }
 }

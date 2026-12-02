@@ -31,7 +31,7 @@
     </script>
 
     @stack('styles')
-    
+    @include('components.alert-popup')    
 </head>
 <body>
 
@@ -50,10 +50,11 @@
     {{-- @endif --}}
 
     @include('partials.footer')
-    @include('partials.toast')
 
     @stack('scripts')
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/cdn.min.js') }}"></script>
+
+
 </body>
 </html>

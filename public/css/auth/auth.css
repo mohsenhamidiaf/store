@@ -563,3 +563,145 @@ background: #e5a323;
 html.dark .pass-strength-bar.strong {
 background: #16845b;
 }
+
+/* =========================
+Phone OTP Verification
+========================= */
+
+.auth-otp {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 10px;
+}
+
+.auth-otp-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.auth-otp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--primary, #087f5b);
+    border-radius: 11px;
+    background: var(--white, #fff);
+    color: var(--primary, #087f5b);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.8;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, opacity .2s;
+}
+
+.auth-otp-button:hover:not(:disabled) {
+    background: var(--primary, #087f5b);
+    color: #fff;
+}
+
+.auth-otp-button:focus-visible {
+    outline: 3px solid rgb(8 127 91 / 20%);
+    outline-offset: 3px;
+}
+
+.auth-otp-button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+.auth-otp-button.primary {
+    background: var(--primary, #087f5b);
+    color: #fff;
+}
+
+.auth-otp-button.primary:hover:not(:disabled) {
+    background: var(--primary-hover, #066649);
+}
+
+.auth-otp-status {
+    padding: 11px 13px;
+    border: 1px solid var(--gray-200, #e9eeea);
+    border-radius: 10px;
+    background: var(--bg, #fafbf9);
+    color: var(--gray-700, #53645c);
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.auth-otp-status.success {
+    border-color: rgb(8 127 91 / 25%);
+    background: rgb(8 127 91 / 6%);
+    color: var(--primary, #087f5b);
+}
+
+.auth-otp-status.error {
+    border-color: rgb(220 69 69 / 25%);
+    background: rgb(220 69 69 / 6%);
+    color: var(--danger, #dc4545);
+}
+
+.auth-otp .auth-input-wrap input {
+    direction: ltr;
+    text-align: center;
+    letter-spacing: 5px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.dark .auth-otp-button,
+html.dark .auth-otp-button {
+    border-color: rgb(8 127 91 / 55%);
+    background: #15221b;
+    color: #58c99a;
+}
+
+.dark .auth-otp-button:hover:not(:disabled),
+html.dark .auth-otp-button:hover:not(:disabled) {
+    background: var(--primary, #087f5b);
+    color: #fff;
+}
+
+.dark .auth-otp-button.primary,
+html.dark .auth-otp-button.primary {
+    background: var(--primary, #087f5b);
+    color: #fff;
+}
+
+.dark .auth-otp-status,
+html.dark .auth-otp-status {
+    border-color: rgb(255 255 255 / 10%);
+    background: #101813;
+    color: #d0dbd3;
+}
+
+.dark .auth-otp-status.success,
+html.dark .auth-otp-status.success {
+    border-color: rgb(8 127 91 / 30%);
+    background: rgb(8 127 91 / 10%);
+    color: #58c99a;
+}
+
+.dark .auth-otp-status.error,
+html.dark .auth-otp-status.error {
+    border-color: rgb(220 69 69 / 30%);
+    background: rgb(220 69 69 / 10%);
+    color: #ff8585;
+}
+
+@media (max-width: 340px) {
+    .auth-otp-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

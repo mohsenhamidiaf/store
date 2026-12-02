@@ -85,7 +85,7 @@
                         @else
                             <i class="fa-solid fa-cloud-arrow-up" id="upload-icon" style="font-size: 32px; color: var(--gray-400); margin-bottom: 12px;"></i>
                             <div id="upload-text" style="font-size: 13px; color: var(--gray-600); font-weight: 600;">برای آپلود کلیک کنید</div>
-                            <div id="upload-subtext" style="font-size: 11px; color: var(--gray-400); margin-top: 4px;">JPG, PNG, WEBP (حداکثر ۲MB)</div>
+                            <div id="upload-subtext" style="font-size: 11px; color: var(--gray-400); margin-top: 4px;">JPG, PNG, WEBP (حداکثر ۳MB)</div>
                             <img src="" class="image-preview" id="img-preview" style="display: none;">
                         @endif
                     </div>

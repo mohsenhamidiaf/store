@@ -25,7 +25,7 @@ return new class extends Migration
             $table->decimal('shipping_cost', 12, 0)->default(0);
             $table->decimal('total', 12, 0);
 
-            // $table->foreignId('coupon_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('coupon_id')->nullable()->constrained()->nullOnDelete();
 
             $table->enum('status', [
                 'pending',
@@ -41,6 +41,7 @@ return new class extends Migration
             $table->string('payment_ref')->nullable();
             $table->text('note')->nullable();
             $table->timestamp('paid_at')->nullable();
+            $table->timestamp('payment_expires_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

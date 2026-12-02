@@ -10,11 +10,13 @@ class HomeController extends Controller
 {
     public function index()
     {
-        
-        $sliders = Slider::where('is_active', true)
+        // اسلایدرهای فعال
+        $sliders = Slider::query()
+            ->where('is_active', true)
             ->orderBy('sort_order')
             ->get();
-        
+
+        // محصولات ویژه و موجود
         $featuredProducts = Product::featured()
             ->inStock()
             ->with('category')
@@ -22,6 +24,7 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
+        // جدیدترین محصولات فعال و موجود
         $newProducts = Product::active()
             ->inStock()
             ->with('category')
@@ -29,13 +32,23 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
+        // دسته‌بندی‌های اصلی و فعال به همراه زیر‌دسته‌های فعال
         $categories = Category::root()
             ->active()
-            ->with('children')
+            ->with([
+                'children' => function ($query) {
+                    $query->where('is_active', true)
+                        ->orderBy('sort_order');
+                }
+            ])
             ->orderBy('sort_order')
             ->get();
 
-
-        return view('home', compact('sliders', 'featuredProducts', 'newProducts', 'categories'));
+        return view('home', compact(
+            'sliders',
+            'featuredProducts',
+            'newProducts',
+            'categories'
+        ));
     }
 }

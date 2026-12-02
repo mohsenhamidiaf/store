@@ -19,6 +19,8 @@
         window.__CSRF__ = '{{ csrf_token() }}';
     </script>
     @stack('styles')
+    @include('components.alert-popup')
+
 </head>
 <body class="admin-body">
 
@@ -69,6 +71,16 @@
                             @if(($stats['pending_orders'] ?? 0) > 0)
                                 <span class="admin-menu-badge">{{ $stats['pending_orders'] }}</span>
                             @endif
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-comments"></i>نظرات محصولات 
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-envelope"></i> پیام ها و تماس ها
                         </a>
                     </li>
                 </ul>
@@ -174,8 +186,7 @@
             @yield('content')
         </div>
     </main>
-
-    @include('partials.toast')
+    
     <script src="{{ asset('js/app.js') }}"></script>
     <script>
         function toggleSidebar() {
@@ -183,5 +194,7 @@
         }
     </script>
     @stack('scripts')
+
+
 </body>
 </html>

@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'hesabpay'  => [
+        'base_url'  => env(
+            'HESABPAY_BASE_URL',
+            'https://api-sandbox.hesab.com'
+        ),
+        'api_key'   => env('HESABPAY_API_KEY'),
+    ],
+
 ];

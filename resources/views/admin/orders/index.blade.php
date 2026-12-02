@@ -69,10 +69,18 @@
         </select>
 
         <button type="submit" class="btn btn-primary">فیلتر</button>
-        @if(request()->anyFilled(['q', 'status']))
+        @if(request()->anyFilled(['q', 'status', 'payment_review']))
             <a href="{{ route('admin.orders.index') }}" class="btn btn-ghost" title="پاک کردن"><i class="fa-solid fa-rotate-left"></i></a>
         @endif
     </form>
+
+    <div style="margin:15px 0;">
+        <a href="{{ route('admin.orders.index', array_merge(request()->query(),['payment_review' => '1'])) }}"
+            class="btn btn-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>نیازمند پرداخت
+            <span>({{ number_format($needsReviewCount) }})</span>
+        </a>
+    </div>
 
     <div class="admin-widget">
         <div class="admin-table-wrap">
@@ -104,6 +112,22 @@
                                 <span class="order-status {{ $order->status }}">
                                     {{ $order->status_label }}
                                 </span>
+                                @if($order->status === 'pending' 
+                                && $order->payment_gateway === 'hesabpay'
+                                && $order->payment_expires_at
+                                && $order->payment_expires_at->isPast())
+                                <div style="margin-top: 6px;">
+                                    <span style="display: inline-block;
+                                                background: #fff3cd;
+                                                color: #856404;
+                                                padding: 4px 8px;
+                                                border-radius: 5px;
+                                                font-size: 11px;">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        نیازمند بررسی پرداخت
+                                    </span>   
+                                </div>
+                                @endif
                             </td>
                             <td>
                                 <div style="display: flex; justify-content: center;">

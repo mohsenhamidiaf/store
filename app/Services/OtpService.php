@@ -3,37 +3,60 @@
 namespace App\Services;
 
 use App\Models\OtpCode;
-use App\Models\User;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
-class OtpService 
+class OtpService
 {
-    public function generate(string $phone){
-        OtpCode::where('phone', $phone)->delete();
-        $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    /**
+     * Generate and store a new OTP.
+     */
+    public function generate(string $phone): string
+    {
+        return DB::transaction(function () use ($phone) {
 
-        OtpCode::create([
-            'phone'     => $phone,
-            'code'      => $code,
-            'expires_at'=> Carbon::now()->addMinutes(2),
-        ]);
-        Log::info("OTP for {$phone}: {$code}");
-        return $code;
+            // Remove previous codes for this phone.
+            OtpCode::where('phone', $phone)->delete();
+
+            // Generate a six-digit code.
+            $code = str_pad(
+                (string) random_int(0, 999999),
+                6,
+                '0',
+                STR_PAD_LEFT
+            );
+
+            OtpCode::create([
+                'phone' => $phone,
+                'code' => $code,
+                'expires_at' => now()->addMinutes(2),
+            ]);
+
+            return $code;
+        });
     }
 
-    public function verify(string $phone, string $code): bool {
-        $otp = OtpCode::where('phone', $phone)
-            ->where('code', $code)
-            ->where('expires_at', '>', Carbon::now())
-            ->first();
+    /**
+     * Verify an OTP and consume it after successful verification.
+     */
+    public function verify(string $phone, string $code): bool
+    {
+        return DB::transaction(function () use ($phone, $code) {
 
-        if($otp) {
+            $otp = OtpCode::where('phone', $phone)
+                ->where('code', $code)
+                ->where('expires_at', '>', Carbon::now())
+                ->lockForUpdate()
+                ->first();
+
+            if (!$otp) {
+                return false;
+            }
+
+            // A successfully verified code cannot be reused.
             $otp->delete();
+
             return true;
-        }
-        return false;
+        });
     }
-
-
 }

@@ -125,9 +125,7 @@ function loginForm() {
                 const data = await res.json();
 
                 if (data.success) {
-                    window.dispatchEvent(new CustomEvent('toast', {
-                        detail: { message: data.message, type: 'success' }
-                    }));
+                    window.showToast(data.message, 'success');
                     setTimeout(() => { window.location.href = data.redirect; }, 600);
                 } else if (res.status === 422 && data.errors) {
                     // خطاهای اعتبارسنجی لاراول
@@ -135,14 +133,10 @@ function loginForm() {
                         Object.entries(data.errors).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])
                     );
                 } else {
-                    window.dispatchEvent(new CustomEvent('toast', {
-                        detail: { message: data.message || 'خطا در ورود', type: 'error' }
-                    }));
+                    window.showToast(data.message || 'خطا در ورود', 'error');
                 }
             } catch (e) {
-                window.dispatchEvent(new CustomEvent('toast', {
-                    detail: { message: 'خطا در ارتباط با سرور', type: 'error' }
-                }));
+                window.showToast('خطا در ارتباط با سرور', 'error');
             } finally {
                 this.loading = false;
             }

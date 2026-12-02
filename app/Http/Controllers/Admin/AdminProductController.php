@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use RuntimeException;
+use Throwable;
 
 class AdminProductController extends Controller
 {
@@ -18,28 +22,23 @@ class AdminProductController extends Controller
     {
         $query = Product::with('category')->latest();
 
-        // جستجو بر اساس نام یا کد محصول
-        if ($q = $request->input('q')) {
+        if ($q = trim($request->input('q', ''))) {
             $query->where(function ($w) use ($q) {
                 $w->where('name', 'like', "%{$q}%")
-                  ->orWhere('sku', 'like', "%{$q}%");
+                    ->orWhere('sku', 'like', "%{$q}%");
             });
         }
 
-        // فیلتر بر اساس دسته‌بندی
         if ($catId = $request->input('category_id')) {
             $query->where('category_id', $catId);
         }
 
-        // فیلتر بر اساس وضعیت
         if ($request->filled('status')) {
             if ($request->status === 'active') {
                 $query->where('is_active', true);
-            }
-            if ($request->status === 'inactive') {
+            } elseif ($request->status === 'inactive') {
                 $query->where('is_active', false);
-            }
-            if ($request->status === 'out_of_stock') {
+            } elseif ($request->status === 'out_of_stock') {
                 $query->where('stock', 0);
             }
         }
@@ -47,172 +46,361 @@ class AdminProductController extends Controller
         $products = $query->paginate(15)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
-        return view('admin.products.index', compact('products', 'categories'));
+        return view('admin.products.index', compact(
+            'products',
+            'categories'
+        ));
     }
 
     /**
-     * نمایش فرم ایجاد محصول جدید
+     * فرم ایجاد محصول
      */
     public function create()
     {
         $categories = Category::orderBy('name')->get();
+
         return view('admin.products.create', compact('categories'));
     }
 
     /**
-     * ذخیره محصول جدید در دیتابیس
+     * ذخیره محصول جدید
      */
     public function store(Request $request)
     {
         $validated = $this->validateProduct($request);
 
-        // پیدا کردن نام (slug) دسته‌بندی برای ساخت پوشه عکس
-        $categoryFolder = 'uncategorized';
-        if ($request->filled('category_id')) {
-            $category = Category::find($request->category_id);
-            $categoryFolder = $category ? ($category->slug ?? 'uncategorized') : 'uncategorized';
-        }
+        $categoryFolder = $this->getCategoryFolder(
+            $validated['category_id'] ?? null
+        );
 
-        // آپلود عکس اصلی در دیسک images و پوشه دسته‌بندی
-        if ($request->hasFile('main_image')) {
-            $validated['main_image'] = $request->file('main_image')->store('products/' . $categoryFolder, 'images');
-        }
+        $uploadedPaths = [];
 
-        // ساخت Slug خودکار برای محصول
-        $validated['slug'] = Str::slug($request->name) . '-' . uniqid();
-        
-        // تبدیل چک‌باکس‌ها به boolean
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['is_featured'] = $request->boolean('is_featured');
+        try {
+            if ($request->hasFile('main_image')) {
+                $validated['main_image'] = $this->storeImage(
+                    $request->file('main_image'),
+                    'products/' . $categoryFolder
+                );
 
-        Product::create($validated);
-
-        if($request->hasFile('gallery')) {
-            foreach($request->file('gallery') as $index => $file) {
-                $path = $file->store('products/' . $categoryFolder . '/gallery', 'images');
-                $product->images()->create([
-                    'path'      => $path,
-                    'alt'       => $product->name,
-                    'sort_order'=> $index,
-                ]);
+                $uploadedPaths[] = $validated['main_image'];
             }
+
+            $galleryFiles = $request->file('gallery', []);
+
+            $galleryPaths = [];
+
+            foreach ($galleryFiles as $file) {
+                $path = $this->storeImage(
+                    $file,
+                    'products/' . $categoryFolder . '/gallery'
+                );
+
+                $galleryPaths[] = $path;
+                $uploadedPaths[] = $path;
+            }
+
+            $productData = $validated;
+
+            unset($productData['gallery'], $productData['delete_images']);
+
+            $productData['name'] = trim($productData['name']);
+            $productData['slug'] = Str::slug($productData['name'])
+                . '-' . Str::uuid();
+
+            $productData['is_active'] = $request->boolean('is_active');
+            $productData['is_featured'] = $request->boolean('is_featured');
+
+            DB::transaction(function () use (
+                $productData,
+                $galleryPaths,
+                $request
+            ) {
+                $product = Product::create($productData);
+
+                foreach ($galleryPaths as $index => $path) {
+                    $product->images()->create([
+                        'path' => $path,
+                        'alt' => $product->name,
+                        'sort_order' => $index,
+                    ]);
+                }
+            });
+
+        } catch (Throwable $e) {
+            $this->deleteStoredFiles($uploadedPaths);
+
+            report($e);
+
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'general' => 'ذخیره محصول انجام نشد. لطفاً دوباره تلاش کنید.',
+                ]);
         }
 
-        return redirect()->route('admin.products.index')
+        return redirect()
+            ->route('admin.products.index')
             ->with('success', 'محصول با موفقیت ایجاد شد.');
     }
 
     /**
-     * نمایش فرم ویرایش محصول
+     * فرم ویرایش محصول
      */
     public function edit(Product $product)
     {
         $categories = Category::orderBy('name')->get();
-        return view('admin.products.edit', compact('product', 'categories'));
+
+        $product->load('images');
+
+        return view('admin.products.edit', compact(
+            'product',
+            'categories'
+        ));
     }
 
     /**
-     * به‌روزرسانی محصول در دیتابیس
+     * به‌روزرسانی محصول
      */
     public function update(Request $request, Product $product)
     {
-        $validated = $this->validateProduct($request, $product->id);
+        $validated = $this->validateProduct($request, $product);
 
-        // پیدا کردن نام (slug) دسته‌بندی جدید
-        $categoryFolder = 'uncategorized';
-        if ($request->filled('category_id')) {
-            $category = Category::find($request->category_id);
-            $categoryFolder = $category ? ($category->slug ?? 'uncategorized') : 'uncategorized';
-        }
+        $categoryFolder = $this->getCategoryFolder(
+            $validated['category_id'] ?? null
+        );
 
-        // مدیریت عکس جدید
-        if ($request->hasFile('main_image')) {
-            // حذف عکس قبلی از دیسک images (اگر وجود داشته باشد)
-            if ($product->main_image && Storage::disk('images')->exists($product->main_image)) {
-                Storage::disk('images')->delete($product->main_image);
-            }
-            // ذخیره عکس جدید در پوشه دسته‌بندی جدید
-            $validated['main_image'] = $request->file('main_image')->store('products/' . $categoryFolder, 'images');
-        }
+        $newPaths = [];
+        $oldPaths = [];
 
-        // اگر نام محصول تغییر کرده بود، Slug جدید بساز
-        if ($product->name !== $request->name) {
-            $validated['slug'] = Str::slug($request->name) . '-' . uniqid();
-        }
+        try {
+            $oldMainImage = $product->main_image;
 
-        // تبدیل چک‌باکس‌ها به boolean
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['is_featured'] = $request->boolean('is_featured');
+            if ($request->hasFile('main_image')) {
+                $validated['main_image'] = $this->storeImage(
+                    $request->file('main_image'),
+                    'products/' . $categoryFolder
+                );
 
-        $product->update($validated);
+                $newPaths[] = $validated['main_image'];
 
-        if($request->has('delete_images')) {
-            $imagesToDelete = $product->images()->whereIn('id', $request->delete_images)->get();
-            foreach($imagesToDelete as $img) {
-                if(Storage::disk('images')->exists($img->path)){
-                    Storage::disk('images')->delete($img->path);
+                if ($oldMainImage) {
+                    $oldPaths[] = $oldMainImage;
                 }
-                $img->delete();
             }
-        }
-        if($request->hasFile('gallery')) {
-            $lastSort = $product->images()->max('sort_order') ?? 0;
-            foreach($request->file('gallery') as $index => $file) {
-                $path = $file->store('products/' . $categoryFolder . '/gallery', 'images');
-                $product->images()->create([
-                    'path'      => $path,
-                    'alt'       => $product->name,
-                    'sort_order'=> $lastSort + $index + 1,
+
+            $galleryFiles = $request->file('gallery', []);
+            $newGalleryPaths = [];
+
+            foreach ($galleryFiles as $file) {
+                $path = $this->storeImage(
+                    $file,
+                    'products/' . $categoryFolder . '/gallery'
+                );
+
+                $newGalleryPaths[] = $path;
+                $newPaths[] = $path;
+            }
+
+            $productData = $validated;
+
+            unset($productData['gallery'], $productData['delete_images']);
+
+            $productData['name'] = trim($productData['name']);
+
+            if ($product->name !== $productData['name']) {
+                $productData['slug'] = Str::slug($productData['name'])
+                    . '-' . Str::uuid();
+            }
+
+            $productData['is_active'] = $request->boolean('is_active');
+            $productData['is_featured'] = $request->boolean('is_featured');
+
+            $deleteIds = $validated['delete_images'] ?? [];
+
+            DB::transaction(function () use (
+                $product,
+                $productData,
+                $newGalleryPaths,
+                $deleteIds,
+                &$oldPaths
+            ) {
+                $lockedProduct = Product::whereKey($product->getKey())
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                $lastSort = (int) (
+                    $lockedProduct->images()->max('sort_order') ?? -1
+                );
+
+                $imagesToDelete = $lockedProduct->images()
+                    ->whereIn('id', $deleteIds)
+                    ->get();
+
+                foreach ($imagesToDelete as $image) {
+                    $oldPaths[] = $image->path;
+                    $image->delete();
+                }
+
+                $lockedProduct->update($productData);
+
+                foreach ($newGalleryPaths as $index => $path) {
+                    $lockedProduct->images()->create([
+                        'path' => $path,
+                        'alt' => $lockedProduct->name,
+                        'sort_order' => $lastSort + $index + 1,
+                    ]);
+                }
+            });
+
+        } catch (Throwable $e) {
+            $this->deleteStoredFiles($newPaths);
+
+            report($e);
+
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'general' => 'به‌روزرسانی محصول انجام نشد. لطفاً دوباره تلاش کنید.',
                 ]);
-            }
         }
 
-        return redirect()->route('admin.products.index')
+        // فایل‌های قدیمی فقط بعد از موفقیت تراکنش حذف می‌شوند.
+        $this->deleteStoredFiles($oldPaths);
+
+        return redirect()
+            ->route('admin.products.index')
             ->with('success', 'محصول با موفقیت به‌روزرسانی شد.');
     }
 
     /**
-     * حذف محصول از دیتابیس و دیسک
+     * حذف نرم محصول
      */
     public function destroy(Product $product)
     {
-        // حذف عکس از دیسک images
-        if ($product->main_image && Storage::disk('images')->exists($product->main_image)) {
-            Storage::disk('images')->delete($product->main_image);
-        }
-        
+        // تصاویر را حذف نمی‌کنیم؛ چون محصول Soft Delete می‌شود.
         $product->delete();
 
-        return redirect()->route('admin.products.index')
+        return redirect()
+            ->route('admin.products.index')
             ->with('success', 'محصول با موفقیت حذف شد.');
     }
 
     /**
-     * اعتبارسنجی مشترک برای ایجاد و ویرایش محصول
+     * اعتبارسنجی اطلاعات محصول
      */
-    private function validateProduct(Request $request, $id = null): array
-    {
-        return $request->validate([
-            'name'              => 'required|string|max:255',
-            'category_id'       => 'nullable|exists:categories,id',
-            // کد محصول باید یکتا باشد اما در حالت ویرایش، آیدی خودش را نادیده بگیرد
-            'sku'               => 'nullable|string|max:50|unique:products,sku,' . $id,
+    private function validateProduct(
+        Request $request,
+        ?Product $product = null
+    ): array {
+        $rules = [
+            'name' => 'required|string|max:255',
+
+            'category_id' => [
+                'nullable',
+                'integer',
+                'exists:categories,id',
+            ],
+
+            'sku' => [
+                'nullable',
+                'string',
+                'max:50',
+                Rule::unique('products', 'sku')
+                    ->ignore($product?->id),
+            ],
+
             'short_description' => 'nullable|string|max:500',
-            'description'       => 'nullable|string',
-            'price'             => 'required|numeric|min:0',
-            'sale_price'        => 'nullable|numeric|min:0|lt:price',
-            'stock'             => 'required|integer|min:0',
-            'main_image'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072', // حداکثر 2MB
-            'gallery'           => 'nullable|array',
-            'gallery.*'         => 'image|mimes:jpeg,png,jpg,webp|max:3072'
-        ], [
-            'name.required'       => 'نام محصول الزامی است.',
-            'price.required'      => 'قیمت محصول الزامی است.',
-            'sale_price.lt'       => 'قیمت با تخفیف باید کمتر از قیمت اصلی باشد.',
-            'stock.required'      => 'موجودی محصول الزامی است.',
-            'main_image.image'    => 'فایل انتخاب شده باید عکس باشد.',
-            'main_image.mimes'    => 'فرمت عکس باید JPG، PNG یا WEBP باشد.',
-            'main_image.max'      => 'حجم عکس نباید بیشتر از ۲ مگابایت باشد.',
+            'description' => 'nullable|string',
+
+            'price' => 'required|numeric|min:0',
+
+            'sale_price' => 'nullable|numeric|min:0|lt:price',
+
+            'stock' => 'required|integer|min:0',
+
+            'main_image' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,webp',
+                'max:3072',
+            ],
+
+            'gallery' => 'nullable|array|max:20',
+
+            'gallery.*' => [
+                'image',
+                'mimes:jpeg,png,jpg,webp',
+                'max:3072',
+            ],
+
+            'delete_images' => 'nullable|array',
+
+            'delete_images.*' => [
+                'integer',
+                Rule::exists('product_images', 'id')
+                    ->where('product_id', $product?->id ?? 0),
+            ],
+        ];
+
+        return $request->validate($rules, [
+            'name.required' => 'نام محصول الزامی است.',
+            'price.required' => 'قیمت محصول الزامی است.',
+            'sale_price.lt' => 'قیمت با تخفیف باید کمتر از قیمت اصلی باشد.',
+            'stock.required' => 'موجودی محصول الزامی است.',
+
+            'main_image.image' => 'فایل انتخاب‌شده باید عکس باشد.',
+            'main_image.mimes' => 'فرمت عکس باید JPG، PNG یا WEBP باشد.',
+            'main_image.max' => 'حجم عکس نباید بیشتر از ۳ مگابایت باشد.',
+
+            'gallery.max' => 'حداکثر ۲۰ عکس را می‌توانید هم‌زمان انتخاب کنید.',
+            'gallery.*.image' => 'تمام فایل‌های گالری باید عکس باشند.',
+            'gallery.*.max' => 'حجم هر عکس گالری نباید بیشتر از ۳ مگابایت باشد.',
+
+            'delete_images.*.exists' => 'یکی از تصاویر انتخاب‌شده معتبر نیست.',
         ]);
+    }
+
+    /**
+     * تعیین پوشه دسته‌بندی
+     */
+    private function getCategoryFolder($categoryId): string
+    {
+        if (!$categoryId) {
+            return 'uncategorized';
+        }
+
+        $category = Category::find($categoryId);
+
+        return $category && $category->slug
+            ? $category->slug
+            : 'uncategorized';
+    }
+
+    /**
+     * ذخیره تصویر و اطمینان از موفقیت آن
+     */
+    private function storeImage($file, string $directory): string
+    {
+        $path = $file->store($directory, 'images');
+
+        if (!$path) {
+            throw new RuntimeException('Image upload failed.');
+        }
+
+        return $path;
+    }
+
+    /**
+     * حذف فایل‌های ذخیره‌شده
+     */
+    private function deleteStoredFiles(array $paths): void
+    {
+        foreach (array_unique(array_filter($paths)) as $path) {
+            try {
+                Storage::disk('images')->delete($path);
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
     }
 }
