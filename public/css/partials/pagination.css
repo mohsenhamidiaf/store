@@ -1,0 +1,154 @@
+/* ========================================
+   MarketPlace - Pagination
+   File: public/css/pagination.css
+======================================== */
+
+.pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 32px 0;
+    direction: rtl;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* شماره صفحات و دکمه‌های قبلی/بعدی */
+.pagination > a,
+.pagination > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--gray-200, #e9eeea);
+    border-radius: 10px;
+    background: var(--white, #fff);
+    color: var(--gray-700, #53645c);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* لینک‌های قابل کلیک */
+.pagination > a {
+    cursor: pointer;
+}
+
+.pagination > a:hover {
+    color: var(--primary, #087f5b);
+    background: var(--primary-light, #e8f5ef);
+    border-color: var(--primary, #087f5b);
+    transform: translateY(-1px);
+}
+
+/* صفحه انتخاب‌شده */
+.pagination > .active {
+    color: #fff;
+    background: var(--primary, #087f5b);
+    border-color: var(--primary, #087f5b);
+    box-shadow: 0 4px 10px rgba(8, 127, 91, 0.18);
+    cursor: default;
+}
+
+/* جلوگیری از اثر لینک روی صفحه فعال */
+.pagination > .active span {
+    color: inherit;
+}
+
+/* صفحه‌های غیرفعال و سه‌نقطه */
+.pagination > .disabled {
+    color: var(--gray-400, #c4cdc7);
+    background: var(--gray-100, #f5f7f5);
+    border-color: var(--gray-200, #e9eeea);
+    cursor: not-allowed;
+}
+
+/* آیکن‌های قبلی و بعدی */
+.pagination > a:has(i),
+.pagination > .disabled:has(i) {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+}
+
+.pagination i {
+    font-size: 12px;
+}
+
+/* تمرکز با صفحه‌کلید */
+.pagination > a:focus-visible {
+    outline: 2px solid var(--primary, #087f5b);
+    outline-offset: 3px;
+}
+
+/* تبلت و موبایل */
+@media (max-width: 640px) {
+    .pagination-wrap {
+        margin: 24px 0;
+    }
+
+    .pagination {
+        gap: 5px;
+    }
+
+    .pagination > a,
+    .pagination > span {
+        min-width: 35px;
+        height: 35px;
+        padding: 0 9px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .pagination > a:has(i),
+    .pagination > .disabled:has(i) {
+        width: 35px;
+        min-width: 35px;
+        padding: 0;
+    }
+}
+
+/* موبایل‌های کوچک */
+@media (max-width: 360px) {
+    .pagination {
+        gap: 4px;
+    }
+
+    .pagination > a,
+    .pagination > span {
+        min-width: 31px;
+        height: 32px;
+        padding: 0 6px;
+        font-size: 12px;
+    }
+
+    .pagination > a:has(i),
+    .pagination > .disabled:has(i) {
+        width: 32px;
+        min-width: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagination > a,
+    .pagination > span {
+        transition: none;
+    }
+}

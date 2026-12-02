@@ -1,0 +1,465 @@
+/* ==========================================
+   Admin Categories
+   File: public/css/admin-categories.css
+   ========================================== */
+
+/* Page header */
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-page-header > div {
+    min-width: 0;
+}
+
+.admin-page-title {
+    margin: 0;
+    color: var(--dark);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.admin-page-subtitle {
+    margin: 5px 0 0;
+    color: var(--gray-500);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Add category button */
+
+.admin-page-header .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.admin-page-header .btn-primary:hover {
+    filter: brightness(0.95);
+    transform: translateY(-2px);
+}
+
+/* Success message */
+
+.alert.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Main widget */
+
+.admin-widget {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    background: var(--white, #ffffff);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+}
+
+/* Table wrapper */
+
+.admin-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+/* Categories table */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    text-align: right;
+    font-size: 13px;
+}
+
+.admin-table thead {
+    background: var(--gray-100);
+}
+
+.admin-table thead th {
+    padding: 16px 18px;
+    color: var(--gray-600);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.admin-table tbody td {
+    padding: 15px 18px;
+    color: var(--gray-700);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(8, 127, 91, 0.035);
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Category name and slug */
+
+.admin-table tbody td:first-child {
+    min-width: 190px;
+}
+
+.admin-table tbody td:first-child > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.admin-table tbody td:first-child > div:first-child i {
+    flex-shrink: 0;
+}
+
+.admin-table tbody td:first-child > div:nth-child(2) {
+    margin-top: 4px;
+    color: var(--gray-500);
+    font-size: 11px;
+    direction: ltr;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Parent category badge */
+
+.admin-table tbody td:nth-child(2) span {
+    display: inline-block;
+    max-width: 180px;
+    padding: 5px 10px;
+    border: 1px solid var(--gray-200);
+    border-radius: 7px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.admin-table tbody td:nth-child(2) > span[style*="gray-400"] {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--gray-400);
+}
+
+/* Sort order */
+
+.admin-table tbody td:nth-child(3) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Status badges */
+
+.admin-table tbody td:nth-child(4) span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Active */
+
+.admin-table tbody td:nth-child(4) span[style*="#dcfce7"] {
+    border: 1px solid #bbf7d0;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Inactive */
+
+.admin-table tbody td:nth-child(4) span[style*="gray-200"] {
+    border: 1px solid var(--gray-200);
+    background: var(--gray-200);
+    color: var(--gray-600);
+}
+
+/* Actions */
+
+.admin-table tbody td:last-child {
+    width: 100px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.admin-table tbody td:last-child > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.admin-table tbody td:last-child form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-btn.edit {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #dbeafe;
+}
+
+.action-btn.edit:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.action-btn.delete {
+    background: #fff1f2;
+    color: #e11d48;
+    border-color: #ffe4e6;
+}
+
+.action-btn.delete:hover {
+    background: #ffe4e6;
+    color: #be123c;
+}
+
+/* Empty state */
+
+.admin-table tbody td[colspan="5"] {
+    padding: 45px 20px;
+    color: var(--gray-500);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Pagination container */
+
+.admin-widget + div {
+    margin-top: 20px;
+}
+
+/* Dark mode */
+
+html.dark .admin-widget,
+.dark .admin-widget {
+    background: var(--white, #111827);
+    border-color: var(--gray-200);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .admin-table thead,
+.dark .admin-table thead {
+    background: var(--gray-100);
+}
+
+html.dark .admin-table thead th,
+.dark .admin-table thead th {
+    border-color: var(--gray-200);
+}
+
+html.dark .admin-table tbody td,
+.dark .admin-table tbody td {
+    border-color: var(--gray-200);
+}
+
+html.dark .admin-table tbody tr:hover,
+.dark .admin-table tbody tr:hover {
+    background: rgba(16, 185, 129, 0.06);
+}
+
+html.dark .admin-table tbody td:nth-child(2) span,
+.dark .admin-table tbody td:nth-child(2) span {
+    border-color: var(--gray-200);
+    background: var(--gray-100);
+    color: var(--dark);
+}
+
+html.dark .admin-table tbody td:nth-child(2) > span[style*="gray-400"],
+.dark .admin-table tbody td:nth-child(2) > span[style*="gray-400"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--gray-400);
+}
+
+html.dark .admin-table tbody td:nth-child(4) span[style*="#dcfce7"],
+.dark .admin-table tbody td:nth-child(4) span[style*="#dcfce7"] {
+    background: rgba(34, 197, 94, 0.13);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+html.dark .admin-table tbody td:nth-child(4) span[style*="gray-200"],
+.dark .admin-table tbody td:nth-child(4) span[style*="gray-200"] {
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-600);
+}
+
+html.dark .action-btn.edit,
+.dark .action-btn.edit {
+    background: rgba(59, 130, 246, 0.13);
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+html.dark .action-btn.edit:hover,
+.dark .action-btn.edit:hover {
+    background: rgba(59, 130, 246, 0.22);
+}
+
+html.dark .action-btn.delete,
+.dark .action-btn.delete {
+    background: rgba(244, 63, 94, 0.12);
+    color: #fda4af;
+    border-color: rgba(244, 63, 94, 0.2);
+}
+
+html.dark .action-btn.delete:hover,
+.dark .action-btn.delete:hover {
+    background: rgba(244, 63, 94, 0.22);
+}
+
+html.dark .alert.alert-success,
+.dark .alert.alert-success {
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .admin-table {
+        min-width: 650px;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding: 13px 14px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .admin-page-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .admin-page-title {
+        font-size: 20px;
+    }
+
+    .admin-page-subtitle {
+        font-size: 11px;
+    }
+
+    .admin-page-header .btn-primary {
+        min-height: 38px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .admin-widget {
+        border-radius: 12px;
+    }
+
+    .admin-table {
+        min-width: 620px;
+        font-size: 12px;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding: 12px 11px;
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-widget + div {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-page-header .btn-primary {
+        align-self: flex-start;
+    }
+
+    .admin-page-title {
+        font-size: 18px;
+    }
+}

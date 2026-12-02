@@ -1,0 +1,463 @@
+/* ==========================================
+   Admin Product Form
+   Desktop + Tablet
+   File: public/css/admin-product-form.css
+========================================== */
+
+.admin-form-grid,
+.admin-form-grid * {
+    box-sizing: border-box;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.admin-form-grid > div {
+    min-width: 0;
+}
+
+/* Form cards */
+.admin-form-card {
+    min-width: 0;
+    margin-bottom: 22px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    background: var(--white, #fff);
+    box-shadow: 0 4px 18px rgb(15 23 42 / 3%);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.admin-form-card:hover {
+    border-color: var(--gray-300, #d1d5db);
+    box-shadow: 0 6px 22px rgb(15 23 42 / 5%);
+}
+
+/* Card headings */
+.admin-form-card-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-800);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.admin-form-card-title > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgb(5 150 105 / 14%);
+    border-radius: 11px;
+    background: rgb(5 150 105 / 9%);
+    color: var(--primary, #059669);
+    font-size: 17px;
+}
+
+/* Form fields */
+.admin-form-card .form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+}
+
+.admin-form-card .form-field > label {
+    color: var(--gray-700);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.admin-form-card .form-field .required {
+    color: var(--danger, #e11d48);
+    font-weight: 800;
+}
+
+.admin-form-card .form-field input:not([type="checkbox"]):not([type="file"]),
+.admin-form-card .form-field select,
+.admin-form-card .form-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-300, #d1d5db);
+    border-radius: 10px;
+    outline: none;
+    background: var(--white, #fff);
+    color: var(--gray-800);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.admin-form-card .form-field input:not([type="checkbox"]):not([type="file"]),
+.admin-form-card .form-field select {
+    min-height: 46px;
+}
+
+.admin-form-card .form-field textarea {
+    resize: vertical;
+}
+
+.admin-form-card .form-field textarea[ name="short_description"] {
+    min-height: 80px !important;
+}
+
+.admin-form-card .form-field textarea[name="description"] {
+    min-height: 220px !important;
+}
+
+.admin-form-card .form-field input:focus,
+.admin-form-card .form-field select:focus,
+.admin-form-card .form-field textarea:focus {
+    border-color: var(--primary, #059669);
+    box-shadow: 0 0 0 4px rgb(5 150 105 / 9%);
+}
+
+.admin-form-card .form-field input::placeholder,
+.admin-form-card .form-field textarea::placeholder {
+    color: var(--gray-400, #9ca3af);
+    opacity: 1;
+}
+
+.admin-form-card .form-field select {
+    cursor: pointer;
+}
+
+/* SKU */
+.admin-form-card input[name="sku"] {
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+    letter-spacing: .3px;
+}
+
+/* Price and stock */
+.admin-form-card input[name="price"],
+.admin-form-card input[name="sale_price"],
+.admin-form-card input[name="stock"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Validation messages */
+.admin-form-card .form-field > span[style*="--danger"] {
+    display: block;
+    margin-top: 2px;
+    color: var(--danger, #e11d48);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Image upload box */
+.image-upload-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 235px;
+    padding: 22px;
+    overflow: hidden;
+    border: 2px dashed var(--gray-300, #d1d5db);
+    border-radius: 13px;
+    background: var(--gray-100, #f3f4f6);
+    text-align: center;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.image-upload-box:hover {
+    border-color: var(--primary, #059669);
+    background: rgb(5 150 105 / 4%);
+}
+
+.image-upload-box:focus-within {
+    border-color: var(--primary, #059669);
+    box-shadow: 0 0 0 3px rgb(5 150 105 / 9%);
+}
+
+.image-upload-box input[type="file"] {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    pointer-events: none;
+}
+
+#upload-icon {
+    margin-bottom: 4px !important;
+    font-size: 35px !important;
+}
+
+#upload-text {
+    color: var(--gray-600);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+#upload-subtext {
+    color: var(--gray-400);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: transparent;
+}
+
+/* Gallery: existing images */
+.admin-form-card > div[style*="grid-template-columns: repeat(3"] {
+    align-items: stretch;
+}
+
+.admin-form-card > div[style*="grid-template-columns: repeat(3"] > div {
+    min-width: 0;
+    background: var(--gray-100, #f3f4f6);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.admin-form-card > div[style*="grid-template-columns: repeat(3"] > div:hover {
+    border-color: var(--primary, #059669) !important;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 8%);
+}
+
+.admin-form-card > div[style*="grid-template-columns: repeat(3"] img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gallery delete checkbox */
+.admin-form-card label[title="حذف این عکس"] {
+    z-index: 2;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+    transition: background .18s ease;
+}
+
+.admin-form-card label[title="حذف این عکس"]:hover {
+    background: #fff !important;
+}
+
+.admin-form-card input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--primary, #059669);
+    cursor: pointer;
+}
+
+/* Gallery upload box */
+.admin-form-card .image-upload-box:has(input[name="gallery[]"]) {
+    min-height: 145px;
+    padding: 22px;
+}
+
+.admin-form-card .image-upload-box:has(input[name="gallery[]"]) > i,
+.admin-form-card .image-upload-box:has(input[name="gallery[]"]) > div {
+    pointer-events: none;
+}
+
+#gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#gallery-preview > div {
+    min-width: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    background: var(--gray-100);
+}
+
+#gallery-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Status checkboxes */
+.admin-form-card > label:has(input[type="checkbox"][name="is_active"]),
+.admin-form-card > label:has(input[type="checkbox"][name="is_featured"]) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    background: var(--gray-100, #f9fafb);
+    color: var(--gray-700);
+    font-size: 13px !important;
+    line-height: 1.9;
+    transition: border-color .18s ease, background .18s ease;
+}
+
+.admin-form-card > label:has(input[type="checkbox"]):hover {
+    border-color: rgb(5 150 105 / 35%);
+}
+
+.admin-form-card > label:has(input[name="is_featured"]) {
+    margin-bottom: 0 !important;
+}
+
+/* Save / cancel buttons */
+.admin-form-grid + div[style*="margin-top"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px !important;
+    padding-bottom: 10px;
+}
+
+.admin-form-grid + div .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 12px 26px !important;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.admin-form-grid + div .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgb(0 0 0 / 9%);
+}
+
+/* Dark theme */
+html.dark .admin-form-card,
+.dark .admin-form-card {
+    border-color: var(--gray-700, #374151);
+    background: var(--gray-900, #111827);
+    box-shadow: 0 4px 18px rgb(0 0 0 / 10%);
+}
+
+html.dark .admin-form-card:hover,
+.dark .admin-form-card:hover {
+    border-color: var(--gray-600, #4b5563);
+}
+
+html.dark .admin-form-card-title,
+.dark .admin-form-card-title {
+    color: var(--gray-100, #f3f4f6);
+    border-bottom-color: var(--gray-700, #374151);
+}
+
+html.dark .admin-form-card .form-field > label,
+.dark .admin-form-card .form-field > label {
+    color: var(--gray-300, #d1d5db);
+}
+
+html.dark .admin-form-card .form-field input:not([type="checkbox"]):not([type="file"]),
+html.dark .admin-form-card .form-field select,
+html.dark .admin-form-card .form-field textarea,
+.dark .admin-form-card .form-field input:not([type="checkbox"]):not([type="file"]),
+.dark .admin-form-card .form-field select,
+.dark .admin-form-card .form-field textarea {
+    border-color: var(--gray-600, #4b5563);
+    background: var(--gray-800, #1f2937);
+    color: var(--gray-100, #f3f4f6);
+}
+
+html.dark .image-upload-box,
+.dark .image-upload-box {
+    border-color: var(--gray-600, #4b5563);
+    background: var(--gray-800, #1f2937);
+}
+
+html.dark .image-upload-box:hover,
+.dark .image-upload-box:hover {
+    border-color: var(--primary, #10b981);
+}
+
+html.dark #upload-text,
+.dark #upload-text {
+    color: var(--gray-300, #d1d5db);
+}
+
+html.dark .admin-form-card > div[style*="grid-template-columns: repeat(3"] > div,
+html.dark #gallery-preview > div,
+.dark .admin-form-card > div[style*="grid-template-columns: repeat(3"] > div,
+.dark #gallery-preview > div {
+    border-color: var(--gray-700, #374151);
+    background: var(--gray-800, #1f2937);
+}
+
+html.dark .admin-form-card > label:has(input[type="checkbox"]),
+.dark .admin-form-card > label:has(input[type="checkbox"]) {
+    border-color: var(--gray-700, #374151);
+    background: var(--gray-800, #1f2937);
+    color: var(--gray-200, #e5e7eb);
+}
+
+/* ==========================================
+   Tablet adjustments
+   No mobile-specific rules in this file.
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr);
+        gap: 18px;
+    }
+
+    .admin-form-card {
+        padding: 19px;
+    }
+
+    .admin-form-card > div[style*="grid-template-columns: 1fr 1fr"] {
+        gap: 12px !important;
+    }
+
+    .image-upload-box {
+        min-height: 200px;
+    }
+}
