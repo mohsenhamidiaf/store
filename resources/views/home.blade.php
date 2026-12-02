@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'فروشگاه من — خرید آنلاین')
+@section('title', __('home.page_title'))
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
@@ -63,9 +63,9 @@
         {{-- اگر اسلایدری ثبت نشده بود، همان بنر قدیمی نمایش داده شود --}}
         <section class="hero">
             <div class="hero-content">
-                <span class="hero-tag">✨ پیشنهاد ویژه این هفته</span>
-                <h1>خرید آسان، ارسال سریع</h1>
-                <p>بهترین محصولات با کیفیت اورجینال و قیمت مناسب.</p>
+                <span class="hero-tag">✨ {{ __('home.special_offer') }}</span>
+                <h1>{{ __('home.easy_shopping') }}</h1>
+                <p>{{ __('home.hero_description') }}</p>
             </div>
         </section>
     @endif
@@ -89,9 +89,9 @@
     @if($featuredProducts->count() > 0)
     <section class="section">
         <div class="section-head">
-            <h2 class="section-title">محصولات ویژه</h2>
+            <h2 class="section-title">{{ __('home.featured_products') }}</h2>
             <a href="{{ url('/products?featured=1') }}" class="section-link">
-                مشاهده همه
+                {{ __('home.view_all') }}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
         </div>
@@ -107,9 +107,9 @@
     @if($categories->count() > 0)
     <section class="section">
         <div class="section-head">
-            <h2 class="section-title">دسته‌بندی‌ها</h2>
+            <h2 class="section-title">{{ __('home.categories') }}</h2>
             <a href="{{ url('/products') }}" class="section-link">
-                مشاهده همه
+                {{ __('home.view_all')}}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
         </div>
@@ -159,32 +159,32 @@
         <div class="feature">
             <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
             <div>
-                <div class="feature-title">ارسال سریع</div>
-                <div class="feature-desc">تحویل در کمترین زمان</div>
+                <div class="feature-title">{{ __('home.fast_delivery') }}</div>
+                <div class="feature-desc">{{ __('home.delivery_description')}}</div>
             </div>
         </div>
 
         <div class="feature">
             <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div>
-                <div class="feature-title">پرداخت امن</div>
-                <div class="feature-desc">۱۰۰٪ امن و مطمئن</div>
+                <div class="feature-title">{{ __('home.secure_payment') }}</div>
+                <div class="feature-desc">{{ __('home.secure_description') }}</div>
             </div>
         </div>
 
         <div class="feature">
             <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
             <div>
-                <div class="feature-title">پشتیبانی ۲۴/۷</div>
-                <div class="feature-desc">همیشه در خدمت شما</div>
+                <div class="feature-title">{{ __('home.support') }}</div>
+                <div class="feature-desc">{{ __('home.support_description') }}</div>
             </div>
         </div>
 
         <div class="feature">
             <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
             <div>
-                <div class="feature-title">بازگشت وجه</div>
-                <div class="feature-desc">تا ۷ روز ضمانت</div>
+                <div class="feature-title">{{ __('home.refund') }}</div>
+                <div class="feature-desc">{{ __('home.refund_description') }}</div>
             </div>
         </div>
     </section>
@@ -192,17 +192,17 @@
     {{-- ============ بنرهای تبلیغاتی ============ --}}
     <section class="promo-grid">
         <div class="promo promo-1">
-            <h3>تخفیف‌های شگفت‌انگیز</h3>
-            <p>تا ۴۰٪ تخفیف روی محصولات منتخب</p>
+            <h3>{{ __('home.amazing_discounts') }}</h3>
+            <p>{{ __('home.discount_description')}}</p>
             <a href="{{ url('/products?featured=1') }}" class="btn">
-                <i class="fa-solid fa-tags"></i> مشاهده
+                <i class="fa-solid fa-tags"></i> {{ __('home.see') }}
             </a>
         </div>
         <div class="promo promo-2">
-            <h3>ارسال رایگان</h3>
-            <p>برای خریدهای بالای ۵٬۰۰۰ افغانی</p>
+            <h3>{{ __('home.free_delivery') }}</h3>
+            <p>{{ __('home.free_delivery_description') }}</p>
             <a href="{{ url('/products') }}" class="btn">
-                <i class="fa-solid fa-truck-fast"></i> خرید کنید
+                <i class="fa-solid fa-truck-fast"></i> {{ __('home.shop_now') }}
             </a>
         </div>
     </section>
@@ -211,9 +211,9 @@
     @if($newProducts->count() > 0)
     <section class="section">
         <div class="section-head">
-            <h2 class="section-title">جدیدترین محصولات</h2>
+            <h2 class="section-title">{{ __('home.newest_products') }}</h2>
             <a href="{{ url('/products') }}" class="section-link">
-                مشاهده همه
+                {{ __('home.see_all') }}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
         </div>
@@ -228,13 +228,13 @@
     {{-- ============ خبرنامه ============ --}}
     <section class="newsletter">
         <div class="newsletter-text">
-            <h2>عضو خبرنامه ما شوید</h2>
-            <p>از تخفیف‌ها و محصولات جدید باخبر شوید</p>
+            <h2>{{ __('home.newsletter_title') }}</h2>
+            <p>{{ __('home.newsletter_description') }}</p>
         </div>
-        <form class="newsletter-form" onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('toast', {detail:{message:'ایمیل شما ثبت شد!',type:'success'}})); this.reset();">
-            <input type="email" placeholder="ایمیل خود را وارد کنید" required>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); window.dispatchEvent(new CustomEvent('toast', {detail:{message: {{ __('home.email_registered')}},type:'success'}})); this.reset();">
+            <input type="email" placeholder="{{ __('home.email_placeholder') }}" required>
             <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-paper-plane"></i> عضویت
+                <i class="fa-solid fa-paper-plane"></i> {{ __('home.subscribe') }}
             </button>
         </form>
     </section>

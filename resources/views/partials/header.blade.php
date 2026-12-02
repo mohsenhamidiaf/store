@@ -35,7 +35,7 @@
             @click="mobileMenu = !mobileMenu"
             :aria-expanded="mobileMenu.toString()"
             aria-controls="mobile-navigation"
-            aria-label="باز و بسته کردن منو"
+            aria-label="{{ __('navigation.toggle_menu') }}"
         >
             <i
                 class="fa-solid"
@@ -45,11 +45,11 @@
         </button>
 
         {{-- لوگو --}}
-        <a href="{{ url('/') }}" class="logo" aria-label="صفحه اصلی فروشگاه">
+        <a href="{{ url('/') }}" class="logo" aria-label="{{ __('navigation.home') }}">
             <span class="logo-icon">
                 <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
             </span>
-            <span class="logo-text">فروشگاه من</span>
+            <span class="logo-text">{{ __('navigation.site_name') }}</span>
         </a>
 
         {{-- جستجوی محصولات --}}
@@ -60,14 +60,14 @@
             role="search"
         >
             <label for="header-search" class="sr-only">
-                جستجوی محصولات
+                {{ __('navigation.search_products') }}
             </label>
 
             <input
                 id="header-search"
                 type="search"
                 name="q"
-                placeholder="چه چیزی نیاز دارید؟"
+                placeholder="{{ __('navigation.search_placeholder') }}"
                 class="search-input"
                 value="{{ request('q') }}"
                 autocomplete="off"
@@ -95,14 +95,14 @@
             @else
                 <a href="{{ url('/login') }}" class="action-btn">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
-                    <span class="action-label">ورود</span>
+                    <span class="action-label">{{ __('navigation.login') }}</span>
                 </a>
             @endauth
 
             <a
                 href="{{ url('/cart') }}"
                 class="action-btn cart-btn"
-                aria-label="سبد خرید"
+                aria-label="{{ __('navigation.cart') }}"
             >
                 <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
 
@@ -114,7 +114,7 @@
                     aria-live="polite"
                 ></span>
 
-                <span class="action-label">سبد خرید</span>
+                <span class="action-label">{{ __('navigation.cart') }}</span>
             </a>
         </div>
     </div>
@@ -124,23 +124,23 @@
         <div class="container nav-inner">
             <a href="{{ url('/') }}" class="nav-link"
                @if(request()->is('/')) aria-current="page" @endif>
-                صفحه اصلی
+                {{ __('navigation.home') }}
             </a>
 
             <a href="{{ url('/products') }}" class="nav-link">
-                همه محصولات
+                {{ __('navigation.all_products') }}
             </a>
 
             <a href="{{ url('/products?featured=1') }}" class="nav-link">
-                پیشنهاد ویژه
+                {{ __('navigation.featured') }}
             </a>
 
             <a href="{{ url('/about') }}" class="nav-link">
-                درباره ما
+                {{ __('navigation.about') }}
             </a>
 
             <a href="{{ url('/contact') }}" class="nav-link">
-                تماس با ما
+                {{ __('navigation.contact') }}
             </a>
         </div>
     </nav>
@@ -157,23 +157,23 @@
         x-cloak
     >
         <a href="{{ url('/') }}" @click="mobileMenu = false">
-            صفحه اصلی
+           {{ __('navigation.home') }}
         </a>
 
         <a href="{{ url('/products') }}" @click="mobileMenu = false">
-            همه محصولات
+            {{ __('navigation.all_products') }}
         </a>
 
         <a href="{{ url('/products?featured=1') }}" @click="mobileMenu = false">
-            پیشنهاد ویژه
+            {{ __('navigation.featured') }}
         </a>
 
         <a href="{{ url('/about') }}" @click="mobileMenu = false">
-            درباره ما
+            {{ __('navigation.about') }}
         </a>
 
         <a href="{{ url('/contact') }}" @click="mobileMenu = false">
-            تماس با ما
+            {{ __('navigation.contact') }}
         </a>
     </nav>
 </header>
