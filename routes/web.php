@@ -164,10 +164,10 @@ Route::middleware('auth')->prefix('profile')->name('profile.')->group(function (
 
 });
 
-Route::post('/webhooks/hesabpay', [HesabPayWebhookController::class, 'handle'])->name('webhooks.hesabpay');
-   
+
 
 
 
 
 });
+Route::post('/webhooks/hesabpay', [HesabPayWebhookController::class, 'handle'])->name('webhooks.hesabpay');
