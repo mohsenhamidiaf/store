@@ -21,8 +21,18 @@ use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\HesabPayWebhookController;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (){
+Route::group([
+    'prefix'    => LaravelLocalization::setLocale(),
+    'middleware'    => [
+        'localeSessionRedirect',
+        'localizationRedirect',
+    ],
+], function () {
+
+    
+    Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (){
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('products')->name('products.')->group(function(){
@@ -155,3 +165,9 @@ Route::middleware('auth')->prefix('profile')->name('profile.')->group(function (
 });
 
 Route::post('/webhooks/hesabpay', [HesabPayWebhookController::class, 'handle'])->name('webhooks.hesabpay');
+   
+
+
+
+
+});
