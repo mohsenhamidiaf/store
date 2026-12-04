@@ -21,6 +21,7 @@ return [
     'free_delivery_description' => 'On orders over AFN 5,000',
     'shop_now'                  => 'Shop Now',
     'newest_products'           => 'Newest Products',
+    'see_all'                   => 'See all',
     'newsletter_title'          => 'Subscribe to Our Newsletter',
     'newsletter_description'    => 'Stay updated on discounts and new products',
     'email_placeholder'         => 'Enter your email address',

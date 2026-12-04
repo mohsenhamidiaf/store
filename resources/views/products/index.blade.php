@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'همه محصولات')
+@section('title', __('products.page_title'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/products/index.css') }}">
@@ -10,18 +10,18 @@
 <div class="container shop-page" x-data="{ filtersOpen: false }">
 
     {{-- Breadcrumb --}}
-    <nav class="shop-breadcrumb" aria-label="مسیر صفحه">
-        <a href="{{ url('/') }}">خانه</a>
+    <nav class="shop-breadcrumb" aria-label="{{ __('products.breadcrumb_home') }}">
+        <a href="{{ url('/') }}">{{ __('products.breadcrumb_home') }}</a>
         <i class="fa-solid fa-chevron-left fa-xs" aria-hidden="true"></i>
-        <span>محصولات</span>
+        <span>{{ __('products.title')}}</span>
     </nav>
 
     {{-- Categories: separate, compact section --}}
     <section class="category-panel" aria-label="دسته‌بندی محصولات">
         <div class="category-panel-heading">
             <div>
-                <h2>دسته‌بندی محصولات</h2>
-                <p>محصول موردنظرت را آسان‌تر پیدا کن</p>
+                <h2>{{ __('products.category_heading') }}</h2>
+                <p>{{ __('products.category_hint') }}</p>
             </div>
             <i class="fa-solid fa-layer-group category-panel-icon" aria-hidden="true"></i>
         </div>
@@ -33,7 +33,7 @@
                 @if(!request('category')) aria-current="page" @endif
             >
                 <i class="fa-solid fa-border-all" aria-hidden="true"></i>
-                <span>همه محصولات</span>
+                <span>{{ __('products.all') }}</span>
             </a>
 
             @foreach($categories as $cat)
@@ -77,7 +77,7 @@
                 aria-controls="productFilters"
             >
                 <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-                <span>فیلتر محصولات</span>
+                <span>{{ __('products.filter') }}</span>
                 <i
                     class="fa-solid fa-chevron-down filter-toggle-arrow"
                     :class="{ 'rotated': filtersOpen }"
@@ -87,7 +87,7 @@
 
             <span class="result-count">
                 <b>{{ number_format($products->total()) }}</b>
-                محصول یافت شد
+                {{ __('products.result_count') }}
             </span>
         </div>
 
@@ -98,21 +98,21 @@
                 @endif
             @endforeach
 
-            <label for="productSort" class="sort-label">مرتب‌سازی</label>
+            <label for="productSort" class="sort-label">{{ __('products.sort')}}</label>
 
             <select id="productSort" name="sort" class="sort-select"
                     onchange="this.form.submit()">
                 <option value="newest" {{ request('sort', 'newest') === 'newest' ? 'selected' : '' }}>
-                    جدیدترین
+                    {{ __('products.newest') }}
                 </option>
                 <option value="price_asc" {{ request('sort') === 'price_asc' ? 'selected' : '' }}>
-                    ارزان‌ترین
+                    {{ __('products.cheapest') }}
                 </option>
                 <option value="price_desc" {{ request('sort') === 'price_desc' ? 'selected' : '' }}>
-                    گران‌ترین
+                    {{ __('products.most_expensive') }}
                 </option>
                 <option value="popular" {{ request('sort') === 'popular' ? 'selected' : '' }}>
-                    محبوب‌ترین
+                    {{ __('products.most_popular') }}
                 </option>
             </select>
         </form>
@@ -129,8 +129,8 @@
         >
             <div class="filters-heading">
                 <div>
-                    <h2>فیلتر محصولات</h2>
-                    <p>نتایج را دقیق‌تر کن</p>
+                    <h2>{{ __('products.filter')}}</h2>
+                    <p>{{ __('products.filter_hint') }}</p>
                 </div>
                 <i class="fa-solid fa-sliders" aria-hidden="true"></i>
             </div>
@@ -148,12 +148,12 @@
                 <section class="filter-section">
                     <h3 class="filter-section-title">
                         <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
-                        محدوده قیمت
+                        {{ __('products.price_range') }}
                     </h3>
 
                     <div class="price-inputs">
                         <label class="price-field">
-                            <span>از قیمت</span>
+                            <span>{{ __('products.min_price') }}</span>
                             <div class="price-input-wrap">
                                 <input
                                     type="number"
@@ -161,15 +161,15 @@
                                     min="0"
                                     step="any"
                                     inputmode="decimal"
-                                    placeholder="حداقل"
+                                    placeholder="{{ __('products.minimum') }}"
                                     value="{{ request('min_price') }}"
                                 >
-                                <span>؋</span>
+                                <span>{{ __('products.currency') }}</span>
                             </div>
                         </label>
 
                         <label class="price-field">
-                            <span>تا قیمت</span>
+                            <span>{{ __('products.max_price') }}</span>
                             <div class="price-input-wrap">
                                 <input
                                     type="number"
@@ -177,10 +177,10 @@
                                     min="0"
                                     step="any"
                                     inputmode="decimal"
-                                    placeholder="حداکثر"
+                                    placeholder="{{ __('maximum')}}"
                                     value="{{ request('max_price') }}"
                                 >
-                                <span>؋</span>
+                                <span>{{ __('products.currency')}}</span>
                             </div>
                         </label>
                     </div>
@@ -190,7 +190,7 @@
                 <section class="filter-section">
                     <h3 class="filter-section-title">
                         <i class="fa-solid fa-list-check" aria-hidden="true"></i>
-                        وضعیت محصول
+                        {{ __('products.availability') }}
                     </h3>
 
                     <label class="filter-option">
@@ -203,7 +203,7 @@
                         <span class="filter-checkmark">
                             <i class="fa-solid fa-check" aria-hidden="true"></i>
                         </span>
-                        <span class="filter-option-text">محصولات ویژه</span>
+                        <span class="filter-option-text">{{ __('products.featured_poducts') }}</span>
                     </label>
 
                     <label class="filter-option">
@@ -216,7 +216,7 @@
                         <span class="filter-checkmark">
                             <i class="fa-solid fa-check" aria-hidden="true"></i>
                         </span>
-                        <span class="filter-option-text">فقط محصولات موجود</span>
+                        <span class="filter-option-text">{{ __('products.in_stock_only') }}</span>
                     </label>
                 </section>
 
@@ -224,14 +224,14 @@
                 <div class="filter-actions">
                     <button type="submit" class="filter-apply-btn">
                         <i class="fa-solid fa-filter" aria-hidden="true"></i>
-                        اعمال فیلترها
+                        {{ __('products.apply_filters') }}
                     </button>
 
                     <a
                         href="{{ url('/products' . (request('q') ? '?' . http_build_query(['q' => request('q')]) : '')) }}"
                         class="filter-reset-btn"
-                        aria-label="پاک کردن فیلترها"
-                        title="پاک کردن فیلترها"
+                        aria-label="{{ __('products.clear_filters')}}"
+                        title="{{ __('products.clear_filters')}}"
                     >
                         <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                     </a>
@@ -252,15 +252,15 @@
             @else
                 <div class="empty-state">
                     <i class="fa-solid fa-box-open" aria-hidden="true"></i>
-                    <h3>محصولی یافت نشد</h3>
-                    <p>محصولی با این مشخصات پیدا نشد. فیلترها را تغییر بده یا دوباره تلاش کن.</p>
+                    <h3>{{ __('products.not_found') }}</h3>
+                    <p>{{ __('products.no_matching_products') }}</p>
 
                     <a
                         href="{{ url('/products' . (request('q') ? '?' . http_build_query(['q' => request('q')]) : '')) }}"
                         class="empty-state-btn"
                     >
                         <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-                        پاک کردن فیلترها
+                        {{ __('products.clear_filters')}}
                     </a>
                 </div>
             @endif

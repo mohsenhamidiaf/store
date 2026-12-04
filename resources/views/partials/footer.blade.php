@@ -79,7 +79,7 @@
             <span>© {{ date('Y') }} {{ __('navigation.site_name') }} - {{ __('navigation.copyright') }}</span>
             <span>
                 {{ __('navigation.made_with') }}
-                <i class="fa-solid fa-heart footer-heart" aria-label="عشق"></i>
+                <i class="fa-solid fa-heart footer-heart" aria-label="{{ __('navigation.love')}}"></i>
                 {{ __('navigation.in_afghanistan') }}
             </span>
         </div>
