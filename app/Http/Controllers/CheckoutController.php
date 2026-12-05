@@ -117,6 +117,28 @@ class CheckoutController extends Controller
         DB::beginTransaction();
     
         try {
+            foreach ($items as &$item) {
+                $product = Product::whereKey($item['product']->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (
+                    !$product ||
+                    !$product->is_active ||
+                    $product->stock < $item['qty']
+                ) {
+                    DB::rollBack();
+
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'موجودی یکی از محصولات کافی نیست. لطفاً سبد خرید خود را بررسی کنید.',
+                    ], 422);
+                }
+
+                $item['product'] = $product;
+            }
+
+            unset($item);
             $fullAddress = sprintf(
                 '%s، %s، %s',
                 $validated['province'],
