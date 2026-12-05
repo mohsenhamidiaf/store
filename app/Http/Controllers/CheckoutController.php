@@ -7,7 +7,9 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use App\Services\HesabPayService;
 use App\Models\PaymentAttempt;
 use Illuminate\Support\Carbon;
@@ -228,10 +230,25 @@ class CheckoutController extends Controller
                 ]);
     
             } catch (\Throwable $e) {
-                // در صورت شکست ساخت نشست، موجودی را برگردان
+                // اگر نشست پرداخت ساخته شده، سفارش را لغو نکن.
+                if (isset($payment['session_id'])) {
+                    Log::critical('HesabPay session created but local payment persistence failed.', [
+                        'order_id' => $order->id,
+                        'order_number' => $order->order_number,
+                        'session_id' => $payment['session_id'],
+                        'exception' => $e->getMessage(),
+                    ]);
+
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'پرداخت ایجاد شده اما ثبت اطلاعات آن با مشکل مواجه شد. لطفاً با پشتیبانی تماس بگیرید.',
+                    ], 500);
+                }
+
+                // اگر ساخت نشست پرداخت شکست خورد، موجودی را برگردان.
                 DB::transaction(function () use ($order) {
                     $order->load('items');
-    
+
                     foreach ($order->items as $item) {
                         if ($item->product_id) {
                             Product::withTrashed()
@@ -239,16 +256,21 @@ class CheckoutController extends Controller
                                 ->increment('stock', $item->quantity);
                         }
                     }
-    
+
                     if ($order->coupon_id) {
                         Coupon::where('id', $order->coupon_id)
                             ->where('used_count', '>', 0)
                             ->decrement('used_count');
                     }
-    
+
                     $order->update(['status' => 'cancelled']);
                 });
-    
+
+                Log::error('HesabPay payment session creation failed.', [
+                    'order_id' => $order->id,
+                    'exception' => $e->getMessage(),
+                ]);
+
                 return response()->json([
                     'success' => false,
                     'message' => 'ایجاد پرداخت ناموفق بود. لطفاً دوباره تلاش کنید.',
