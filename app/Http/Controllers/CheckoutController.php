@@ -117,6 +117,21 @@ class CheckoutController extends Controller
         DB::beginTransaction();
     
         try {
+            if ($couponId) {
+                $coupon = Coupon::whereKey($couponId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$coupon || !$coupon->isValidFor($subtotal)) {
+                    DB::rollBack();
+                    return response()->json([
+                        'success'   => false,
+                        'message'   => 'این کد تخفیف دیگر قابل استفاده نیست. لطفا دوباره بررسی کنید.',
+                    ], 422);
+                }
+                $discount = $coupon->calculateDiscount($subtotal);
+                $total = max(0, $subtotal + $shippingCost - $discount);
+            }
             foreach ($items as &$item) {
                 $product = Product::whereKey($item['product']->id)
                     ->lockForUpdate()
