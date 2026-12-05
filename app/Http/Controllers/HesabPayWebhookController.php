@@ -267,7 +267,7 @@ class HesabPayWebhookController extends Controller
 
                 if ($order->payment_gateway !== 'hesabpay' || $order->payment_method !== 'online') {
                     return response()->json([
-                        'error' => 'Invalid payment gateway or method method'
+                        'error' => 'Invalid payment gateway or method'
                     ], 400);
                 }
 

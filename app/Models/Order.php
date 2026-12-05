@@ -80,6 +80,6 @@ class Order extends Model
     }
 
     public function paymentAttempts(): HasMany {
-        return $this->hasMany(PaymentAttempts::class);
+        return $this->hasMany(PaymentAttempt::class);
     }
 }
