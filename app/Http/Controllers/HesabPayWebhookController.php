@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\PaymentAttempt;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 
 class HesabPayWebhookController extends Controller
 {
@@ -28,12 +30,22 @@ class HesabPayWebhookController extends Controller
             ], 400);
         }
 
-        if (!$hesabPay->verifyWebhookSignature(
-            (string) $signature,
-            (string) $timestamp
-        )) {
+        try {
+            $signatureIsValid = $hesabPay->verifyWebhookSignature(
+                (string) $signature,
+                (string) $timestamp
+            );
+        } catch (ConnectionException | RequestException $e) {
+            Log::error('HesabPay signature verification unavailable', [
+                'message'   => $e->getMessage(),
+            ]);
             return response()->json([
-                'error' => 'Invalid signature'
+                'error'     => 'Signature verification temporarily unavailable'
+            ], 503);
+        }
+        if(!$signatureIsValid) {
+            return response()->json([
+                'error'     =>  'Invalid signature'
             ], 401);
         }
 
