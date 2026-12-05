@@ -138,6 +138,9 @@ class CheckoutController extends Controller
                     ? 'pending'
                     : 'processing',
                 'payment_method'   => $validated['payment_method'],
+                'payment_gateway'  => $validated['payment_method'] === 'online' 
+                    ? 'hesabpay' 
+                    : null,
                 'note'             => $validated['note'] ?? null,
             ]);
     
@@ -184,9 +187,7 @@ class CheckoutController extends Controller
                 ]);
             }
 
-            $order->update([
-                'payment_gateway'   => 'hesabpay',
-            ]);
+            
             // ایجاد نشست پرداخت HesabPay
             try {
                 $payment = $hesabPay->createPaymentSession(
