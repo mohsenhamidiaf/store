@@ -124,6 +124,21 @@ class HesabPayWebhookController extends Controller
                         'message' => 'Already processed'
                     ]);
                 }
+
+                if (
+                    $attempt->status === 'succeeded'
+                    && $attempt->transaction_id !== $transactionId
+                ) {
+                    Log::critical('Different transaction ID received for an already successful payment attempt', [
+                        'order'                         => $orderNumber,
+                        'attempt_id'                    => $attempt->id,
+                        'existing_transaction_id'       => $attempt->transaction_id,
+                        'received_transaction_id'       => $transactionId,
+                    ]);
+                    return response()->json([
+                        'error'     => 'Transaction ID mismatch'
+                    ], 400);
+                }
                 
                 // بررسی مبلغ پرداخت
                 if (
