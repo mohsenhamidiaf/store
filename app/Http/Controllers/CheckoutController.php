@@ -230,6 +230,17 @@ class CheckoutController extends Controller
                 ]);
     
             } catch (\Throwable $e) {
+                if ($e instanceof ConnectionException) {
+                    Log::critical('HesabPay connection failed: payment status is unknown.', [
+                        'order_id'      => $order->id,
+                        'order_number'  => $order->order_number,
+                        'exception'     => $e->getMessage(),
+                    ]);
+                    return response()->json([
+                        'success'   => false,
+                        'message'   => 'ارتباط با درگاه پرداخت قطع شد و وضعیت پرداخت مشخص نیست. لطفاً پیش از تلاش مجدد با پشتیبانی تماش بگیرید.',
+                    ], 500);
+                }
                 // اگر نشست پرداخت ساخته شده، سفارش را لغو نکن.
                 if (isset($payment['session_id'])) {
                     Log::critical('HesabPay session created but local payment persistence failed.', [
