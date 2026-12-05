@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('transaction_id')->nullable();
             $table->decimal('amount', 12, 2);
             $table->string('status')->default('pending');
-            $table->string('payment_url')->nullable();
+            $table->text('payment_url')->nullable();
             $table->json('metadata')->nullable();
             $table->timestamp('expires_at')->nullable();
             $table->timestamps();

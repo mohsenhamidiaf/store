@@ -15,7 +15,6 @@ return new class extends Migration
             $table->string('payment_gateway', 30)->nullable();
             $table->string('payment_session_id', 100)->nullable()->unique();
             $table->string('payment_transaction_id', 100)->nullable()->unique();
-            $table->timestamp('payment_expires_at')->nullable();
         });
     }
 
@@ -31,7 +30,6 @@ return new class extends Migration
                 'payment_gateway',
                 'payment_session_id',
                 'payment_transaction_id',
-                'payment_expires_at',
             ]);
         });
     }

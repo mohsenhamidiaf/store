@@ -161,16 +161,20 @@ class HesabPayWebhookController extends Controller
                     abs((float) $order->total - (float) $amount) > 0.01
                     || abs((float) $attempt->amount - (float) $amount) > 0.01
                 ) {
-                    Log::warning('HesabPay amount mismatch', [
+                    Log::critical('HesabPay amount mismatch - manual review required', [
                         'order' => $orderNumber,
-                        'expected' => $order->total,
-                        'received' => $amount,
+                        'attempt_id' => $attempt->id,
+                        'expected_order_amount' => $order->total,
+                        'expected_attempt_amount' => $attempt->amount,
+                        'received_amount' => $amount,
+                        'transaction_id' => $transactionId,
                     ]);
-                
+                    
                     return response()->json([
-                        'error' => 'Amount mismatch'
-                    ], 400);
-                }
+                        'success' => true,
+                        'message' => 'Amount mismatch recorded for manual review'
+                    ]);
+                                    }
                 
                 // جلوگیری از استفاده یک تراکنش در چند تلاش پرداخت
                 $duplicateAttempt = PaymentAttempt::where('gateway', 'hesabpay')
@@ -191,8 +195,9 @@ class HesabPayWebhookController extends Controller
                     ]);
                 
                     return response()->json([
-                        'error' => 'Duplicate transaction'
-                    ], 400);
+                        'success' => true,
+                        'message' => 'Duplicate transaction recorded for review'
+                    ]);
                 }
                 
                 // ثبت پرداخت موفق در همان تلاش
@@ -293,10 +298,14 @@ class HesabPayWebhookController extends Controller
                     ->lockForUpdate()
                     ->first();
 
-                if (!$attempt) {
-                    Log::warning('HesabPay failed attempt not found', [
+                if (!$attempt || 
+                    (string) $order->payment_session_id !==
+                    (string) $sessionId
+                ) {
+                    Log::warning('HesabPay failed attempt mismatch', [
                         'order' => $orderNumber,
                         'session_id' => $sessionId,
+                        'order_session_id'  => $order->payment_session_id,
                     ]);
 
                     return response()->json([
