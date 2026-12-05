@@ -104,11 +104,15 @@ class HesabPayWebhookController extends Controller
                     ->first();
 
                 if (
-                    empty($sessionId) || !$attempt
+                    empty($sessionId) || 
+                    !$attempt ||
+                    (string) $order->payment_session_id !==
+                    (string) $sessionId
                 ) {
                     Log::warning('HesabPay payment attempt mismatch', [
-                        'order'         => $orderNumber,
-                        'session_id'    => $sessionId,
+                        'order'             => $orderNumber,
+                        'session_id'        => $sessionId,
+                        'order_session_id'  => $order->payment_session_id,
                     ]);
                     return response()->json([
                         'error' => 'Payment attempt not found'
