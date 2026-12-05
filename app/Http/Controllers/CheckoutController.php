@@ -233,12 +233,14 @@ class CheckoutController extends Controller
                     route('checkout.success', $order->order_number) . '?payment=failed'
                 );
     
-                $paymentExpiresAt = null;
+                $paymentExpiresAt = Carbon::now()->addMinutes(15);
                 if (!empty($payment['expires_at'])) {
                     try {
                         $paymentExpiresAt = Carbon::parse($payment['expires_at']);
                     } catch (\Throwable $e) {
-                        $paymentExpiresAt = null;
+                        Log::warning('Invalid HesabPay expiration date; using fallback.', [
+                            'order_id'  => $order->id,
+                        ]);
                     }
                 }
 

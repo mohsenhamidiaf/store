@@ -125,9 +125,9 @@ class HesabPayService
                         'timestamp' => $timestamp,
                     ]
                 );
+            $response->throw();
     
-            return $response->successful()
-                && $response->json('success') === true;
+            return $response->json('success') === true;
     
         } catch (\Throwable $e) {
             return false;
