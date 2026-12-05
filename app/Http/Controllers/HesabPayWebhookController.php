@@ -147,7 +147,7 @@ class HesabPayWebhookController extends Controller
                     ->where('id', '!=', $attempt->id)
                     ->exists();
 
-                $dublicateOrder = Order::where('payment_transaction_id', $transactionId)
+                $duplicateOrder = Order::where('payment_transaction_id', $transactionId)
                     ->where('id', '!=', $order->id)
                     ->exists();
                 
