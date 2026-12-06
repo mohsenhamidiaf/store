@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
                 return Setting::pluck('value', 'key')->toArray();
             });
             View::share('settings', (object) $settings);
+        }
+        if ($this->app->environment('production')) {
+            URL::froceScheme('https');
         }
     }
 }
