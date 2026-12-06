@@ -1,4 +1,3 @@
-
 FROM php:8.3-apache
 
 # Install system dependencies
@@ -31,19 +30,17 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Ensure Laravel uses MySQL during the build
-ENV DB_CONNECTION=mysql
-
 # Copy Laravel application
 COPY . .
 
-# Install PHP dependencies
+# Install PHP dependencies without running artisan scripts during build
 RUN composer install \
     --no-dev \
     --prefer-dist \
     --no-interaction \
     --no-progress \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --no-scripts
 
 # Configure Apache document root
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
@@ -68,5 +65,5 @@ RUN mkdir -p \
     && chown -R www-data:www-data \
         storage bootstrap/cache
 
-# Start Apache on Render's assigned port
-CMD ["sh", "-c", "sed -i \"s/Listen 80/Listen ${PORT:-10000}/\" /etc/apache2/ports.conf && sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:${PORT:-10000}>/\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]
+# Discover packages and start Apache on Render's assigned port
+CMD ["sh", "-c", "php artisan package:discover --ansi && php artisan migrate:fresh --force && sed -i \"s/Listen 80/Listen ${PORT:-10000}/\" /etc/apache2/ports.conf && sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:${PORT:-10000}>/\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]

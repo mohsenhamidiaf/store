@@ -3,6 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -23,6 +25,27 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+
+        DB::table('users')->insert([
+            [
+                'name'          => 'Mohsen',
+                'email'         => 'mohsen.hamidi.af@gamil.com',
+                'password'      => Hash::make('mohsen0778561276'),
+                'role'          => 'admin',
+                'is_active'     => true,
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'name'          => 'Admin',
+                'email'         => 'admin@gamil.com',
+                'password'      => Hash::make('admin12345'),
+                'role'          => 'admin',
+                'is_active'     => true,
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+        ]);
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
