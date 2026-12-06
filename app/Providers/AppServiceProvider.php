@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
             View::share('settings', (object) $settings);
         }
         if ($this->app->environment('production')) {
-            URL::froceScheme('https');
+            URL::forceScheme('https');
         }
     }
 }
