@@ -29,7 +29,7 @@ return new class extends Migration
         DB::table('users')->insert([
             [
                 'name'          => 'Mohsen',
-                'email'         => 'mohsen.hamidi.af@gamil.com',
+                'email'         => 'mohsen.hamidi.af@gmail.com',
                 'password'      => Hash::make('mohsen0778561276'),
                 'role'          => 'admin',
                 'is_active'     => true,
@@ -38,7 +38,7 @@ return new class extends Migration
             ],
             [
                 'name'          => 'Admin',
-                'email'         => 'admin@gamil.com',
+                'email'         => 'admin@gmail.com',
                 'password'      => Hash::make('admin12345'),
                 'role'          => 'admin',
                 'is_active'     => true,
