@@ -21,12 +21,12 @@ return [
     'contact'               => 'Contact Us',
     'search_placeholder'    => 'What are you looking for?',
     'search_products'       => 'Search Products',
-    'toggle_menu'           => 'Toggle_menu',
+    'toggle_menu'           => 'Toggle menu',
 
     // Footer
-    'footer_about'          => 'Quality products at affordable prices. Easy shoppin, fast delivery, and 24-hour support.',
+    'footer_about'          => 'Quality products at affordable prices. Easy shopping, fast delivery, and 24-hour support.',
     'quick_links'           => 'Quick Links',
-    'customer_service'      => 'Customer Service.',
+    'customer_service'      => 'Customer Service',
     'track_order'           => 'Track Order',
     'return_policy'         => 'Return Policy',
     'faq'                   => 'Frequently Asked Questions',

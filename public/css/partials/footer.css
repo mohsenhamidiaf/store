@@ -110,7 +110,7 @@
 .footer .footer-col h4::after {
     content: "";
     position: absolute;
-    right: 0;
+    inset-inline-start: 0;
     bottom: 0;
     width: 34px;
     height: 3px;
@@ -136,7 +136,7 @@
 .footer .footer-links a {
     color: #a8b8af;
     text-decoration: none;
-    transition: color 0.2s ease, padding-right 0.2s ease;
+    transition: color 0.3s ease, padding-inline-start 0.4s ease;
 }
 
 .footer .footer-links a:hover {

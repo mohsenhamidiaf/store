@@ -45,7 +45,7 @@
         </button>
 
         {{-- لوگو --}}
-        <a href="{{ url('/') }}" class="logo" aria-label="{{ __('navigation.home') }}">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/')) }}" class="logo" aria-label="{{ __('navigation.home') }}">
             <span class="logo-icon">
                 <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
             </span>
@@ -54,7 +54,7 @@
 
         {{-- جستجوی محصولات --}}
         <form
-            action="{{ url('/products') }}"
+            action="{{ LaravelLocalization::localizeUrl(url('/products')) }}"
             method="GET"
             class="search-form"
             role="search"
@@ -86,21 +86,21 @@
         <div class="header-actions">
 
             @auth
-                <a href="{{ url('/profile') }}" class="action-btn">
+                <a href="{{ LaravelLocalization::localizeUrl(url('/profile')) }}" class="action-btn">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
                     <span class="action-label">
                         {{ auth()->user()->name }}
                     </span>
                 </a>
             @else
-                <a href="{{ url('/login') }}" class="action-btn">
+                <a href="{{ LaravelLocalization::localizeUrl(url('/login')) }}" class="action-btn">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
                     <span class="action-label">{{ __('navigation.login') }}</span>
                 </a>
             @endauth
 
             <a
-                href="{{ url('/cart') }}"
+                href="{{ LaravelLocalization::localizeUrl(url('/cart')) }}"
                 class="action-btn cart-btn"
                 aria-label="{{ __('navigation.cart') }}"
             >
@@ -122,24 +122,24 @@
     {{-- ناوبری دسکتاپ --}}
     <nav class="nav" aria-label="ناوبری اصلی">
         <div class="container nav-inner">
-            <a href="{{ url('/') }}" class="nav-link"
+            <a href="{{ LaravelLocalization::localizeUrl(url('/')) }}" class="nav-link"
                @if(request()->is('/')) aria-current="page" @endif>
                 {{ __('navigation.home') }}
             </a>
 
-            <a href="{{ url('/products') }}" class="nav-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products')) }}" class="nav-link">
                 {{ __('navigation.all_products') }}
             </a>
 
-            <a href="{{ url('/products?featured=1') }}" class="nav-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products?featured=1')) }}" class="nav-link">
                 {{ __('navigation.featured') }}
             </a>
 
-            <a href="{{ url('/about') }}" class="nav-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/about')) }}" class="nav-link">
                 {{ __('navigation.about') }}
             </a>
 
-            <a href="{{ url('/contact') }}" class="nav-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/contact')) }}" class="nav-link">
                 {{ __('navigation.contact') }}
             </a>
         </div>

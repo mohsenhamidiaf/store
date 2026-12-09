@@ -63,7 +63,7 @@
                     </li>
                     <li>
                         <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                        <span dir="ltr">۰۷۰۰۰۰۰۰۰۰</span>
+                        <span dir="ltr">{{ app()->getLocale() === 'fa' ? '۰۷۰۰۰۰۰۰۰۰' : '0700000000' }}</span>
                     </li>
                     <li>
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
@@ -78,7 +78,7 @@
         <div class="footer-bottom">
             <span>© {{ date('Y') }} {{ __('navigation.site_name') }} - {{ __('navigation.copyright') }}</span>
             <span>
-                {{ __('navigation.made_with') }}
+                {{ __('navigation.made_with_love') }}
                 <i class="fa-solid fa-heart footer-heart" aria-label="{{ __('navigation.love')}}"></i>
                 {{ __('navigation.in_afghanistan') }}
             </span>

@@ -90,3 +90,13 @@
         /* color: transparent; */
         text-decoration: none;
     }
+
+    /* Persian */
+    html[lang="fa"] body {
+        font-family: 'Vazirmatn', sans-serif;
+    }
+    
+    /* English */
+    html[lang="en"] body {
+        font-family: Arial, Helvetica, sans-serif;
+    }

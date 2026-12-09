@@ -293,9 +293,9 @@
 
 .nav-link::after {
     position: absolute;
-    right: 0;
+    inset-inline-start: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-end: 0;
     height: 2px;
     border-radius: 2px 2px 0 0;
     background: var(--primary);
@@ -323,8 +323,8 @@
 .mobile-menu {
     position: fixed;
     top: 0;
-    right: 0;
-    left: auto;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
     bottom: 0;
 
     width: min(320px, calc(100vw - 70px));
@@ -342,9 +342,9 @@
     padding-bottom: max(24px, env(safe-area-inset-bottom));
 
     background: var(--white);
-    border-left: 1px solid var(--gray-200);
+    border-inline-end: 1px solid var(--gray-200);
     border-radius: 0;
-    box-shadow: -12px 0 35px rgba(24, 41, 35, 0.14);
+    box-shadow: 12px 0 35px rgba(24, 41, 35, 0.14);
 }
 
 .mobile-menu a {
@@ -498,10 +498,10 @@
     .mobile-menu {
         position: fixed;
         top: 0;
-        right: 0;
-        left: auto;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
         bottom: 0;
-
+        border-inline-end: 1px solid var(--gray-200);
         width: min(320px, calc(100vw - 70px));
         height: 100vh;
         height: 100dvh;
@@ -543,3 +543,9 @@
     }
 }
 
+html[dir="rtl"] .mobile-menu {
+    box-shadow: -12px 0 35px rgba(24, 41, 35, 0.14);
+}
+html[dir="ltr"] .mobile-menu {
+    box-shadow: 12px 0 35px rgba(24, 41, 35, 0.14);
+}
