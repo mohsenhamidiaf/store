@@ -46,7 +46,12 @@
                     @if(request('category') === $cat->slug) aria-current="page" @endif
                 >
                     <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                    <span>{{ $cat->name }}</span>
+                    <span>{{ 
+                            data_get($cat->name, app()->getLocale())
+                                ?: data_get($cat->name, 'fa')
+                                ?: data_get($cat->name, 'en') 
+                            }}
+                    </span>
                 </a>
 
                 @foreach($cat->children as $child)
@@ -59,7 +64,13 @@
                         @if(request('category') === $child->slug) aria-current="page" @endif
                     >
                         <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
-                        <span>{{ $child->name }}</span>
+                        <span>
+                            {{ 
+                                data_get($child->name, app()->getLocale())
+                                    ?: data_get($child->name, 'fa')
+                                    ?: data_get($child->name, 'en');
+                            }}
+                        </span>
                     </a>
                 @endforeach
             @endforeach

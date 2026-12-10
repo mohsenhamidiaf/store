@@ -13,6 +13,10 @@
     $description = data_get($product->description, $locale)
         ?: data_get($product->description, 'fa')
         ?: data_get($product->description, 'en');
+
+    $category = data_get($product->category->name, $locale)
+        ?: data_get($product->category->name, 'fa')
+        ?: data_get($product->category->name, 'en');
 @endphp
 
 @section('title', $name)
@@ -35,7 +39,7 @@
             <i class="fa-solid fa-chevron-left fa-xs" aria-hidden="true"></i>
 
             <a href="{{ url('/products?' . http_build_query(['category' => $product->category->slug])) }}">
-                {{ $product->category->name }}
+                {{ $category }}
             </a>
         @endif
 
@@ -134,7 +138,7 @@
                     href="{{ url('/products?' . http_build_query(['category' => $product->category->slug])) }}"
                     class="product-category"
                 >
-                    {{ $product->category->name }}
+                    {{ $category }}
                 </a>
             @endif
 
@@ -279,7 +283,7 @@
     </div>
 
     {{-- Product Description --}}
-    @if($Description)
+    @if($description)
         <section class="product-description">
             <h2>
                 <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
@@ -287,7 +291,7 @@
             </h2>
 
             <div class="product-description-content">
-                {!! nl2br(e($Description)) !!}
+                {!! nl2br(e($description)) !!}
             </div>
         </section>
     @endif
