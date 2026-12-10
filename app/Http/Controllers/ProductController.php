@@ -17,12 +17,13 @@ class ProductController extends Controller
 
         if ($search !== '') {
             $query->where(function ($w) use ($search) {
-                $w->where('name', 'like', "%{$search}%")
-                    ->orWhere(
-                        'short_description',
-                        'like',
-                        "%{$search}%"
-                    );
+                foreach (['fa', 'en'] as $locale) {
+                    $w->orWhereRaw("JSON_UNQUOTE(JSON_EXTRACT(name, '$.\"{$locale}\"')) LIKE ? ",
+                        ["%{$search}%"])
+                        ->orWhereRaw(
+                            "JSON_UNQUOTE(JSON_EXTRACT(short_description, '$.\"{$locale}\"')) LIKE ? ",
+                            ["%{$search}%"]);
+                }
             });
         }
 

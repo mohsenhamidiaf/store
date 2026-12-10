@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('name');
+            $table->json('name');
             $table->string('slug')->unique();
             $table->string('sku')->unique()->nullable();
-            $table->text('short_description')->nullable();
-            $table->longText('description')->nullable();
+            $table->json('short_description')->nullable();
+            $table->json('description')->nullable();
             $table->decimal('price', 12, 0);
             $table->decimal('sale_price', 12, 0)->nullable();
             $table->integer('stock')->default(0);

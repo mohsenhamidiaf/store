@@ -1,6 +1,21 @@
 @extends('layouts.app')
 
-@section('title', $product->name)
+@php 
+    $locale = app()->getLocale();
+    $name = data_get($product->name, $locale)
+        ?: data_get($product->name, 'fa')
+        ?: data_get($product->name, 'en');
+    
+    $shortDescription = data_get($product->short_description, $locale)
+        ?: data_get($product->short_description, 'fa')
+        ?: data_get($product->short_description, 'en');
+
+    $description = data_get($product->description, $locale)
+        ?: data_get($product->description, 'fa')
+        ?: data_get($product->description, 'en');
+@endphp
+
+@section('title', $name)
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/products/show.css') }}">
@@ -25,7 +40,7 @@
         @endif
 
         <i class="fa-solid fa-chevron-left fa-xs" aria-hidden="true"></i>
-        <span aria-current="page">{{ $product->name }}</span>
+        <span aria-current="page">{{ $name }}</span>
     </nav>
 
     {{-- Product Detail --}}
@@ -61,7 +76,7 @@
                 @if($product->main_image || $product->images->count())
                     <img
                         :src="activeImg"
-                        alt="{{ $product->name }}"
+                        alt="{{ $name }}"
                         fetchpriority="high"
                     >
                 @else
@@ -85,7 +100,7 @@
                         >
                             <img
                                 src="{{ asset('images/' . $product->main_image) }}"
-                                alt="تصویر اصلی {{ $product->name }}"
+                                alt="تصویر اصلی {{ $name }}"
                                 loading="lazy"
                             >
                         </button>
@@ -101,7 +116,7 @@
                         >
                             <img
                                 src="{{ asset('images/' . $img->path) }}"
-                                alt="{{ $img->alt ?? $product->name }}"
+                                alt="{{ $img->alt ?? $name }}"
                                 loading="lazy"
                             >
                         </button>
@@ -123,7 +138,7 @@
                 </a>
             @endif
 
-            <h1>{{ $product->name }}</h1>
+            <h1>{{ $name }}</h1>
 
             @php
                 $reviewsCount = $product->approved_reviews_count
@@ -185,9 +200,9 @@
                 @endif
             </div>
 
-            @if($product->short_description)
+            @if($shortDescription)
                 <p class="product-short-description">
-                    {{ $product->short_description }}
+                    {{ $shortDescription }}
                 </p>
             @endif
 
@@ -264,7 +279,7 @@
     </div>
 
     {{-- Product Description --}}
-    @if($product->description)
+    @if($Description)
         <section class="product-description">
             <h2>
                 <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
@@ -272,7 +287,7 @@
             </h2>
 
             <div class="product-description-content">
-                {!! nl2br(e($product->description)) !!}
+                {!! nl2br(e($Description)) !!}
             </div>
         </section>
     @endif

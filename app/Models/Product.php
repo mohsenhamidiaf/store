@@ -11,19 +11,31 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'category_id', 'name', 'slug', 'sku',
-        'short_description', 'description',
-        'price', 'sale_price', 'stock',
-        'main_image', 'is_active', 'is_featured', 'views',
+        'category_id', 
+        'name', 
+        'slug', 
+        'sku',
+        'short_description', 
+        'description',
+        'price', 
+        'sale_price', 
+        'stock',
+        'main_image', 
+        'is_active', 
+        'is_featured', 
+        'views',
     ];
 
     protected $casts = [
-        'price' => 'decimal:0',
-        'sale_price' => 'decimal:0',
-        'stock' => 'integer',
-        'is_active' => 'boolean',
-        'is_featured' => 'boolean',
-        'views' => 'integer',
+        'name'          => 'array',
+        'short_description' => 'array',
+        'description'   => 'array',
+        'price'         => 'decimal:0',
+        'sale_price'    => 'decimal:0',
+        'stock'         => 'integer',
+        'is_active'     => 'boolean',
+        'is_featured'   => 'boolean',
+        'views'         => 'integer',
     ];
 
     public function category()
@@ -95,6 +107,8 @@ class Product extends Model
     {
         static::creating(function ($product) {
             if (empty($product->slug)) {
+                $name = $product->name['fa'] ?? $product->name['en'] ?? 'product';
+                $product->slug = Str::slug($name) . '-' . uniqid();
                 $product->slug = Str::slug($product->name) . '-' . uniqid();
             }
         });
