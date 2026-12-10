@@ -14,6 +14,9 @@ return [
     'admin'                 => 'Administration',
 
     // Header 
+    'phone_number'          => '0700000000',
+    'free_shipping'         => 'Free shipping on orders over AFN 5,000',
+    'currency_info'         => 'Prices in Afghanstan Afghani (AF)',
     'site_name'             => 'My Store',
     'all_products'          => 'All Products',
     'featured'              => 'Special Offers',

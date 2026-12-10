@@ -14,6 +14,9 @@ return [
     'admin'                 => 'مدیریت',
 
     // Header
+    'phone_number'          => '۰۷۰۰۰۰۰۰۰۰',
+    'free_shipping'         => 'ارسال رایگان برای خرید بالای ۵۰۰۰ افغانی',
+    'currency_info'         => 'قیمت ها به افغانی (؋)',
     'site_name'             => 'فروشگاه من',
     'all_products'          => 'همه محصولات',
     'featured'              => 'پیشنهاد ویژه',

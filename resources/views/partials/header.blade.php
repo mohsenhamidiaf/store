@@ -4,21 +4,21 @@
         <div class="topbar-start">
             <span class="icon-inline">
                 <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
-                <a href="tel:0700000000" dir="ltr">۰۷۰۰۰۰۰۰۰۰</a>
+                <a href="tel:0700000000" dir="ltr">{{ __('navigation.phone_number') }}</a>
             </span>
 
             <span class="topbar-divider hide-mobile" aria-hidden="true">|</span>
 
             <span class="hide-mobile icon-inline">
                 <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
-                ارسال رایگان برای خرید بالای ۵٬۰۰۰ افغانی
+                {{ __('navigation.free_shipping') }}
             </span>
         </div>
 
         <div class="topbar-end">
             <span class="icon-inline">
                 <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
-                قیمت‌ها به افغانی (؋)
+                {{ __('navigation.currency_info') }}
             </span>
         </div>
     </div>
@@ -156,23 +156,23 @@
         @keydown.escape.window="mobileMenu = false"
         x-cloak
     >
-        <a href="{{ url('/') }}" @click="mobileMenu = false">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/')) }}" @click="mobileMenu = false">
            {{ __('navigation.home') }}
         </a>
 
-        <a href="{{ url('/products') }}" @click="mobileMenu = false">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/products')) }}" @click="mobileMenu = false">
             {{ __('navigation.all_products') }}
         </a>
 
-        <a href="{{ url('/products?featured=1') }}" @click="mobileMenu = false">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/products?featured=1')) }}" @click="mobileMenu = false">
             {{ __('navigation.featured') }}
         </a>
 
-        <a href="{{ url('/about') }}" @click="mobileMenu = false">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/about')) }}" @click="mobileMenu = false">
             {{ __('navigation.about') }}
         </a>
 
-        <a href="{{ url('/contact') }}" @click="mobileMenu = false">
+        <a href="{{ LaravelLocalization::localizeUrl(url('/contact')) }}" @click="mobileMenu = false">
             {{ __('navigation.contact') }}
         </a>
     </nav>

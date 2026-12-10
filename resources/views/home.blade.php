@@ -90,7 +90,7 @@
     <section class="section">
         <div class="section-head">
             <h2 class="section-title">{{ __('home.featured_products') }}</h2>
-            <a href="{{ url('/products?featured=1') }}" class="section-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products?featured=1')) }}" class="section-link">
                 {{ __('home.view_all') }}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
@@ -108,7 +108,7 @@
     <section class="section">
         <div class="section-head">
             <h2 class="section-title">{{ __('home.categories') }}</h2>
-            <a href="{{ url('/products') }}" class="section-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products')) }}" class="section-link">
                 {{ __('home.view_all')}}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
@@ -143,7 +143,7 @@
                         if (str_contains($n, $kw)) { $icon = $ic; break; }
                     }
                 @endphp
-                <a href="{{ url('/products?category=' . $cat->slug) }}" class="category-card">
+                <a href="{{ LaravelLocalization::localizeUrl(url('/products?category=' . $cat->slug)) }}" class="category-card">
                     <span class="category-icon">
                         <i class="fa-solid fa-{{ $icon }}"></i>
                     </span>
@@ -194,7 +194,7 @@
         <div class="promo promo-1">
             <h3>{{ __('home.amazing_discounts') }}</h3>
             <p>{{ __('home.discount_description')}}</p>
-            <a href="{{ url('/products?featured=1') }}" class="btn">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products?featured=1')) }}" class="btn">
                 <i class="fa-solid fa-tags"></i> {{ __('home.see') }}
             </a>
         </div>
@@ -212,7 +212,7 @@
     <section class="section">
         <div class="section-head">
             <h2 class="section-title">{{ __('home.newest_products') }}</h2>
-            <a href="{{ url('/products') }}" class="section-link">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products')) }}" class="section-link">
                 {{ __('home.see_all') }}
                 <i class="fa-solid fa-chevron-left fa-xs"></i>
             </a>
