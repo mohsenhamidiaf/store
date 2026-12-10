@@ -160,19 +160,28 @@ class AdminSliderController extends Controller
     private function validateSlider(Request $request): array
     {
         return $request->validate([
-            'title' => 'nullable|string|max:255',
-            'subtitle' => 'nullable|string|max:255',
-            'button_text' => 'nullable|string|max:50',
-            'link' => 'nullable|string|max:255',
-            'sort_order' => 'nullable|integer|min:0',
-            'image' => 'sometimes|required|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'title'         => 'nullable|array',
+            'title.fa'      => 'nullable|string|max:255',
+            'title.en'      => 'nullable|string|max:255',
+
+            'subtitle'      => 'nullable|array',
+            'subtitle.fa'   => 'nullable|string|max:255',
+            'subtitle.en'   => 'nullable|string|max:255',
+
+            'button_text'   => 'nullable|array',
+            'button_text.fa'=> 'nullable|string|max:50',
+            'button_text.en'=> 'nullable|string|max:50',
+
+            'link'          => 'nullable|string|max:255',
+            'sort_order'    => 'nullable|integer|min:0',
+            'image'         => 'sometimes|required|image|mimes:jpeg,png,jpg,webp|max:3072',
         ], [
-            'image.required' => 'تصویر اسلاید الزامی است.',
-            'image.image' => 'فایل انتخاب‌شده باید تصویر باشد.',
-            'image.mimes' => 'فرمت تصویر باید JPG، PNG یا WEBP باشد.',
-            'image.max' => 'حجم تصویر نباید بیشتر از ۳ مگابایت باشد.',
+            'image.required'     => 'تصویر اسلاید الزامی است.',
+            'image.image'        => 'فایل انتخاب‌شده باید تصویر باشد.',
+            'image.mimes'        => 'فرمت تصویر باید JPG، PNG یا WEBP باشد.',
+            'image.max'          => 'حجم تصویر نباید بیشتر از ۳ مگابایت باشد.',
             'sort_order.integer' => 'ترتیب نمایش باید عدد صحیح باشد.',
-            'sort_order.min' => 'ترتیب نمایش نمی‌تواند منفی باشد.',
+            'sort_order.min'     => 'ترتیب نمایش نمی‌تواند منفی باشد.',
         ]);
     }
 }

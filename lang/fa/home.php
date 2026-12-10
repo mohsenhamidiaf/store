@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'online_shopping'               => 'خرید آنلاین',
     'special_offer'                 => 'پیشنهاد ویژه این هفته',
     'easy_shopping'                 => 'خرید آسان، ارسال سریع',
     'hero_description'              => 'بهترین محصولات با کیفیت اورجینال و قیمت مناسب.',

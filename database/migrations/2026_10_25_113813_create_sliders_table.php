@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('sliders', function (Blueprint $table) {
             $table->id();
-            $table->string('title')->nullable();
-            $table->string('subtitle')->nullable();
-            $table->string('button_text')->nullable();
+            $table->json('title')->nullable();
+            $table->json('subtitle')->nullable();
+            $table->json('button_text')->nullable();
             $table->string('link')->nullable();
             $table->string('image');
             $table->integer('sort_order')->default(0);

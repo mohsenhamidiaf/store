@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'online_shopping'           => 'Online Shopping',
     'special_offer'             => 'Special Offer of the Week',
     'easy_shopping'             => 'Easy Shopping, Fast Delivery',
     'hero_description'          => 'Best products with original quality and affordable prices.',

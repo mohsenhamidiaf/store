@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('home.page_title'))
+@section('title', ($settings->site_name ?? 'فروشگاه من') . ' | ' . __('home.online_shopping'))
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
@@ -17,6 +17,21 @@
              x-init="setInterval(() => { activeSlide = (activeSlide + 1) % total }, 5000)">
         
         @foreach($sliders as $index => $slider)
+        @php
+        $locale = app()->getLocale();
+        $title  = data_get($slider->title, $locale)
+            ?: data_get($slider->title, 'fa')
+            ?: data_get($slider->title, 'en');
+
+        $subtitle = data_get($slider->subtitle, $locale)
+            ?: data_get($slider->subtitle, 'fa')
+            ?: data_get($slider->subtitle, 'en');
+
+        $buttonText = data_get($slider->button_text, $locale)
+            ?: data_get($slider->button_text, 'fa')
+            ?: data_get($slider->button_text, 'en');
+        @endphp
+
             <div class="hero-slide" 
                  x-show="activeSlide === {{ $index }}" 
                  x-transition:enter="fade-enter" 
@@ -31,16 +46,16 @@
                 
                 <div class="container" style="position: relative; z-index: 2;">
                     <div class="hero-content">
-                        @if($slider->title)
-                            <h1>{{ $slider->title }}</h1>
+                        @if($title)
+                            <h1>{{ $title }}</h1>
                         @endif
-                        @if($slider->subtitle)
-                            <p>{{ $slider->subtitle }}</p>
+                        @if($subtitle)
+                            <p>{{ $subtitle }}</p>
                         @endif
-                        @if($slider->button_text && $slider->link)
+                        @if($buttonText && $slider->link)
                             <div class="hero-btns">
                                 <a href="{{ url($slider->link) }}" class="btn btn-primary btn-lg">
-                                    {{ $slider->button_text }}
+                                    {{ $buttonText }}
                                     <i class="fa-solid fa-arrow-left fa-xs"></i>
                                 </a>
                             </div>
@@ -201,7 +216,7 @@
         <div class="promo promo-2">
             <h3>{{ __('home.free_delivery') }}</h3>
             <p>{{ __('home.free_delivery_description') }}</p>
-            <a href="{{ url('/products') }}" class="btn">
+            <a href="{{ LaravelLocalization::localizeUrl(url('/products')) }}" class="btn">
                 <i class="fa-solid fa-truck-fast"></i> {{ __('home.shop_now') }}
             </a>
         </div>

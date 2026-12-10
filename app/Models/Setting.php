@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Database\Eloquent\Model;
 
 class Setting extends Model
@@ -14,9 +15,11 @@ class Setting extends Model
     }
 
     public static function set($key, $value) {
-        self::updateOrCreate(
+        $setting = self::updateOrCreate(
             ['key'      => $key],
             ['value'    => $value]
         );
+        Cache::forget('site_settings');
+        return $setting;
     }
 }
